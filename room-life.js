@@ -173,6 +173,7 @@ export function animateRoom(room,dt,reduced=false){
   const life=room?.userData.life;if(!life)return false;
   if(reduced){for(const p of life.steam)p.sprite.visible=false;return false;}
   life.time+=dt;const t=life.time;
+  room.userData.legoTick?.(t,dt);
   for(const p of foliage){
     if(!room.getObjectById(p.root.id))continue;
     p.crown.rotation.z=Math.sin(t*.65+p.phase)*.023;
