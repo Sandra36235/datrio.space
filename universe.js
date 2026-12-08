@@ -17,7 +17,7 @@ const data={
   chess:{name:'Ideas y BI',title:'Cada proyecto, una jugada.',text:'Ideas, iniciativas y futuros casos de BI tienen su lugar en este tablero.'},
   tech:{name:'Mi setup tech',title:'Aquí construyo mis apps.',text:'Desarrollos personales, código y una máquina rosa para dar vida a nuevas ideas.'},
   titles:{name:'Mis títulos',title:'Mi camino de formación.',text:'Ingeniería Industrial y de Sistemas: la base desde la que sigo aprendiendo.'},
-  dog:{name:'Puyol',title:'El compañero más pispireto.',text:'Puyol tiene su propio rincón aquí: una cama mullida, su platito de agua y muchas ganas de acompañarme, incluso cuando estoy trabajando.'},
+  dog:{name:'Puyol',title:'Mi compañero más pispireto.',text:'Puyol (2016 — 2025) fue mi cable a tierra durante nueve años. Su rincón sigue aquí: su camita, su platito de agua y todo lo que me enseñó a disfrutar, incluso en los días de trabajo.'},
   work:{name:'Datos & marketing',title:'De la información a una decisión.',text:'Trabajo con datos y marketing. Me interesa entender lo que pasa, formular preguntas y convertir el análisis en decisiones. Aquí iremos incorporando mis proyectos reales.'},
   board:{name:'Docencia',title:'Aprender es conectar ideas.',text:'También soy profesora. Datrio será un lugar para compartir información sobre datos y mostrar proyectos de estudiantes con su autoría y autorización.'},
   degrees:{name:'Mi formación',title:'Ingeniería como punto de partida.',text:'Ingeniera industrial y de sistemas, MBA y tres diplomados en datos y analítica. Entra para ver mis títulos de cerca, mi ruta y mi experiencia.'}
