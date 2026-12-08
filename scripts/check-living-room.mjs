@@ -83,3 +83,11 @@ for(const [name,station] of Object.entries(activities)){
  assert(Math.abs(player.position.z-station.destination.z)<.01&&pu.position.length()===0,name+': Puyol did not return to the floor');
 }
 console.log('All four interactive stations are reachable and restore their props.');
+
+// Datrio OS: six folders in Sandra's order, real links, a proper bookshelf.
+{const fs=await import('node:fs');const {FOLDERS,BOOKS}=await import('../datrio-os-data.js');
+ assert.deepEqual(FOLDERS.map(f=>f.name),['Tableros','Proyectos','Ideas ML','Fotos','Cursos','Libros'],'Folder order');
+ for(const f of FOLDERS){assert(f.items.length>=2,f.name+' needs at least two items');
+  for(const it of f.items){for(const h of [it.href,it.src].filter(Boolean)){if(/^(https?:|mailto:)/.test(h))continue;const file=h.split('#')[0];assert(fs.existsSync(new URL('../'+file,import.meta.url)),f.name+': missing '+file)}}}
+ assert(BOOKS.length>=11,'At least 11 books');for(const b of BOOKS)for(const k of ['title','author','why','shelf'])assert(b[k],'Book field '+k+' missing in '+b.title);
+ console.log('Datrio OS:',FOLDERS.length,'folders,',BOOKS.length,'books');}
