@@ -5,6 +5,8 @@ let root=null,onCloseCb=null,lastFocus=null,clockTimer=0,prevOverflow='';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const em=s=>esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
 const folderIcon=(color)=>`<span class="os-folder-ico" style="--f:${color}" aria-hidden="true"><i></i><b></b></span>`;
+// Light covers get dark lettering.
+const ink=c=>['#efd88e','#c8d9ec','#8fa4d6','#ffedad'].includes(c.toLowerCase())?'#3D2722':'#fff';
 const fileIcon=k=>`<span class="os-file-ico os-ico-${k}" aria-hidden="true"></span>`;
 
 function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild}
@@ -81,9 +83,9 @@ function openViewer(photos,i){
 function openShelf(f){
  const wrap=el(`<div class="os-shelves"><p class="os-hint">Toca un libro para ver por qué lo recomiendo.</p></div>`);
  for(const s of SHELVES){const row=el(`<div class="os-shelf"><h3>${esc(s)}</h3><div class="os-books"></div></div>`),books=row.querySelector('.os-books');
-  for(const b of BOOKS.filter(x=>x.shelf===s)){const sp=el(`<button type="button" class="os-spine" style="--b:${b.color}"><span>${esc(b.title)}</span></button>`);sp.onclick=()=>openBook(b);books.append(sp)}
+  for(const b of BOOKS.filter(x=>x.shelf===s)){const sp=el(`<button type="button" class="os-spine" style="--b:${b.color};--t:${ink(b.color)}"><span>${esc(b.title)}</span></button>`);sp.onclick=()=>openBook(b);books.append(sp)}
   wrap.append(row)}
  win(f.name,wrap,'os-library');
 }
 
-function openBook(b){win(b.title,el(`<article class="os-note os-book" style="--b:${b.color}"><span class="os-cover" aria-hidden="true">${esc(b.title)}</span><div><h3>${esc(b.title)}</h3><p class="os-author">${esc(b.author)}</p><p>${esc(b.why)}</p></div></article>`),'os-small')}
+function openBook(b){win(b.title,el(`<article class="os-note os-book" style="--b:${b.color};--t:${ink(b.color)}"><span class="os-cover" aria-hidden="true">${esc(b.title)}</span><div><h3>${esc(b.title)}</h3><p class="os-author">${esc(b.author)}</p><p>${esc(b.why)}</p></div></article>`),'os-small')}

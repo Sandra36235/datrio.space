@@ -15,7 +15,12 @@ const CORNERS={
   ['chess',{angle:.75,elevation:.6,zoom:2.2,focus:[.1,.8,1.8]}],
   ['dog',{angle:.85,elevation:.55,zoom:2.3,focus:[5.8,.5,2.5]}]
  ],
- estudio:['sandra','dashboards','routes','pricing','etl','robot','forecast','teaching','trackmiau','eusebios','idea']
+ estudio:[
+  ['computer',{angle:.12,elevation:.3,zoom:3.2,focus:[1.3,2.15,-.2]}],
+  ['board',{angle:.45,elevation:.4,zoom:2.1,focus:[2.7,2.5,-3.9]}],
+  ['degrees',{angle:.8,elevation:.38,zoom:2.4,focus:[-.6,3.05,-3.9]}],
+  ['dog',{angle:.5,elevation:.5,zoom:2.6,focus:[2.5,.6,2.3]}]
+ ]
 };
 const STEP_MS=6500;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -62,7 +67,7 @@ export function startMobile(api){
   clearTimeout(timer);if(i<list.length-1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setTimeout(()=>show(i+1),STEP_MS);
  }
  function start(){
-  room=api.getActive();list=room==='estudio'?CORNERS.estudio.map(k=>[k,api.legoShot(k)]):CORNERS.salon;
+  room=api.getActive();list=CORNERS[room]||CORNERS.salon;
   bars.innerHTML=list.map(()=>'<i><b></b></i>').join('');bars.style.setProperty('--step',STEP_MS+'ms');
   api.setTourMode(true);document.body.classList.add('cornering');box.hidden=false;
   try{sessionStorage.setItem('datrio-corners-hint','1')}catch{}

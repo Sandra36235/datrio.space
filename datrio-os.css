@@ -56,10 +56,10 @@
 .os-books{display:flex;align-items:flex-end;gap:6px;min-height:150px;padding:0 10px;border-bottom:10px solid #b88a5a;border-radius:0 0 4px 4px;box-shadow:0 4px 0 var(--choc)}
 .os-spine{--b:#8E1825;width:46px;height:var(--h,140px);border:3px solid var(--choc);border-bottom:0;border-radius:5px 5px 0 0;background:var(--b);cursor:pointer;padding:6px 0;transition:transform .18s}
 .os-spine:nth-child(2n){--h:126px}.os-spine:nth-child(3n){--h:148px;width:52px}
-.os-spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 11px 'Segoe UI',Arial;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35);max-height:100%;overflow:hidden}
+.os-spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 11px 'Segoe UI',Arial;color:var(--t,#fff);max-height:100%;overflow:hidden}
 .os-spine:hover,.os-spine:focus-visible{transform:translateY(-10px);outline:none}
 .os-book{display:flex;gap:18px;align-items:flex-start}
-.os-cover{flex:none;width:96px;height:136px;display:grid;place-items:center;padding:8px;border:3px solid var(--choc);border-radius:4px 10px 10px 4px;background:var(--b);color:#fff;font:700 12px/1.2 'Segoe UI',Arial;text-align:center;box-shadow:4px 4px 0 var(--choc);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.os-cover{flex:none;width:96px;height:136px;display:grid;place-items:center;padding:8px;border:3px solid var(--choc);border-radius:4px 10px 10px 4px;background:var(--b);color:var(--t,#fff);font:700 12px/1.2 'Segoe UI',Arial;text-align:center;box-shadow:4px 4px 0 var(--choc)}
 .os-author{margin:-4px 0 10px!important;font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--cherry)}
 .os-dock{align-self:center;display:flex;gap:10px;margin:0 0 16px;padding:8px;border-radius:18px;background:rgba(255,248,238,.18);border:2px solid rgba(255,237,173,.4)}
 .os-dock a{padding:8px 16px;border:3px solid var(--choc);border-radius:999px;background:var(--butter);color:var(--choc);font:700 14px 'Segoe UI',Arial;text-decoration:none;box-shadow:3px 3px 0 var(--choc)}
@@ -67,7 +67,7 @@
 @media (max-width:640px){
  .os-desk{padding:18px 14px}
  .os-icons{grid-template-columns:repeat(3,1fr);gap:10px 6px}
- .os-layer{padding:0}
+ .os-layer{position:fixed;inset:45px 0 0;padding:0;z-index:3}
  .os-win,.os-win.os-small,.os-view{width:100%!important;height:100%;max-height:none;border-radius:0;border-width:0;box-shadow:none}
  .os-grid{grid-template-columns:1fr}
  .os-photos .os-grid{grid-template-columns:repeat(2,1fr)}

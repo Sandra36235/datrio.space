@@ -49,12 +49,12 @@ export function chapterForHash(hash){
 export const INTRO_MS=17000;
 export function introProgress(ms,total=INTRO_MS){return clamp01(ms/total)}
 
-// The study's own short intro: the Lego worktable, the dashboards, the robot and
-// Sandra building the next idea.
+// The study's own short intro: the room, Sandra at her computer, the whiteboard
+// and the diplomas.
 export const STUDIO_MS=10000;
 export const STUDIO_CHAPTERS=[
- {id:'estudio',night:0,shot:{angle:.22,elevation:.42,zoom:1.6,focus:[.7,.8,0]}},
- {id:'tableros',night:0,shot:{angle:.3,elevation:.45,zoom:2.8,focus:[-3.45,.6,.95]}},
- {id:'robot',night:0,shot:{angle:.35,elevation:.45,zoom:2.8,focus:[4.4,.9,-1.75]}},
- {id:'idea',night:0,shot:{angle:.25,elevation:.42,zoom:2.4,focus:[0,1,-2.2]}}
+ {id:'estudio',night:0,shot:{angle:.72,elevation:.64,zoom:1,focus:[0,1.6,0]}},
+ {id:'compu',night:0,shot:{angle:.12,elevation:.3,zoom:3.2,focus:[1.3,2.15,-.2]}},
+ {id:'pizarra',night:0,shot:{angle:.45,elevation:.4,zoom:2.1,focus:[2.7,2.5,-3.9]}},
+ {id:'diplomas',night:0,shot:{angle:.8,elevation:.38,zoom:2.4,focus:[-.6,3.05,-3.9]}}
 ];
