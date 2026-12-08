@@ -5,7 +5,7 @@ import {startTour} from './tour.js?v=pastel-23';
 import {startMobile} from './mobile.js?v=4';
 import {makeSalon,makeStudio,applySalonArt} from './rooms.js?v=pastel-23';
 import {animateRoom} from './room-life.js?v=pastel-23';
-import {openOS,isOSOpen} from './datrio-os.js?v=2';
+import {openOS,isOSOpen} from './datrio-os.js?v=4';
 let stageVisible=true,lastShadow=0;
 const $=s=>document.querySelector(s),stage=$('.stage'),canvas=$('#universe'),dialog=$('#details');
 const asset=name=>`art/${name}.png`;

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#3f7fd9"/><stop offset=".55" stop-color="#8fb9ec"/><stop offset="1" stop-color="#d6e7f7"/>
+  </linearGradient>
+  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#7fc94a"/><stop offset=".45" stop-color="#4fa531"/><stop offset="1" stop-color="#2f7d22"/>
+  </linearGradient>
+  <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#9ad35a"/><stop offset="1" stop-color="#5aa83a"/>
+  </linearGradient>
+  <radialGradient id="shine" cx=".38" cy=".52" r=".45">
+   <stop offset="0" stop-color="#d8f59a" stop-opacity=".75"/><stop offset="1" stop-color="#d8f59a" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+ </defs>
+ <rect width="1600" height="1000" fill="url(#sky)"/>
+ <!-- clouds -->
+ <g fill="#fff" filter="url(#soft)" opacity=".92">
+  <ellipse cx="300" cy="190" rx="150" ry="42"/><ellipse cx="370" cy="160" rx="90" ry="50"/><ellipse cx="240" cy="170" rx="70" ry="38"/>
+  <ellipse cx="1080" cy="120" rx="200" ry="40"/><ellipse cx="1150" cy="92" rx="110" ry="48"/><ellipse cx="1000" cy="100" rx="80" ry="36"/>
+  <ellipse cx="760" cy="300" rx="120" ry="26" opacity=".7"/><ellipse cx="1420" cy="330" rx="140" ry="30" opacity=".75"/>
+ </g>
+ <!-- back hill -->
+ <path d="M0 640 C 260 560 520 600 760 650 S 1300 600 1600 560 L1600 1000 L0 1000 Z" fill="url(#hill2)"/>
+ <!-- the big rolling hill -->
+ <path d="M0 720 C 300 520 700 500 1000 610 S 1420 760 1600 700 L1600 1000 L0 1000 Z" fill="url(#hill)"/>
+ <path d="M0 720 C 300 520 700 500 1000 610 S 1420 760 1600 700 L1600 1000 L0 1000 Z" fill="url(#shine)"/>
+ <!-- grass strokes -->
+ <g stroke="#3e8f28" stroke-width="3" stroke-linecap="round" opacity=".45">
+  <path d="M180 820 l6 -22 M196 828 l-4 -20 M520 760 l5 -20 M540 770 l-3 -18 M900 820 l6 -22 M1230 850 l-5 -20 M1250 860 l4 -18 M1450 900 l5 -22"/>
+ </g>
+ <!-- tiny flowers in Datrio colours -->
+ <g>
+  <g fill="#FFEDAD"><circle cx="220" cy="860" r="6"/><circle cx="610" cy="720" r="5"/><circle cx="1320" cy="880" r="6"/><circle cx="980" cy="760" r="5"/><circle cx="420" cy="930" r="7"/></g>
+  <g fill="#8E1825"><circle cx="260" cy="900" r="5"/><circle cx="760" cy="840" r="6"/><circle cx="1180" cy="930" r="5"/><circle cx="1500" cy="820" r="5"/></g>
+  <g fill="#fff"><circle cx="680" cy="780" r="4"/><circle cx="1080" cy="880" r="5"/><circle cx="340" cy="800" r="4"/></g>
+ </g>
+</svg>

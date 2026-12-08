@@ -91,3 +91,11 @@ console.log('All four interactive stations are reachable and restore their props
   for(const it of f.items){for(const h of [it.href,it.src].filter(Boolean)){if(/^(https?:|mailto:)/.test(h))continue;const file=h.split('#')[0];assert(fs.existsSync(new URL('../'+file,import.meta.url)),f.name+': missing '+file)}}}
  assert(BOOKS.length>=11,'At least 11 books');for(const b of BOOKS)for(const k of ['title','author','why','shelf'])assert(b[k],'Book field '+k+' missing in '+b.title);
  console.log('Datrio OS:',FOLDERS.length,'folders,',BOOKS.length,'books');}
+
+// Datrio OS personality: meadow wallpaper, start menu with real links, notes and a cheeky trash bin.
+{const fs=await import('node:fs');const os=await import('../datrio-os-data.js');
+ assert(fs.existsSync(new URL('../'+os.WALLPAPER,import.meta.url)),'Wallpaper file missing');
+ assert(os.START_MENU.length>=4,'Start menu needs entries');
+ for(const it of os.START_MENU)if(it.href&&!/^(https?:|mailto:)/.test(it.href))assert(fs.existsSync(new URL('../'+it.href.split('#')[0],import.meta.url)),'Start menu: missing '+it.href);
+ assert(os.NOTES.length>=2&&os.TRASH.length>=3,'Desktop needs sticky notes and a trash bin');
+ console.log('Datrio OS personality:',os.START_MENU.length,'start items,',os.NOTES.length,'notes,',os.TRASH.length,'in the trash');}

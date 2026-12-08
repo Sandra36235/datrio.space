@@ -52,3 +52,23 @@ export const BOOKS=[
 
 export const DESKTOP_EXTRAS=[{name:'Mi CV.pdf',href:'docs/CV-Sandra-Abasto.pdf',download:true}];
 export const DOCK=[{name:'Formación',href:'formacion.html'},{name:'Escríbeme',href:'mailto:sandra36235@gmail.com?subject=Hola%20Sandra'}];
+
+// Personality: the wallpaper, the start menu, sticky notes and a very honest trash bin.
+export const WALLPAPER='art/os-pradera.svg';
+export const START_MENU=[
+ {name:'Mi universo',href:'index.html#salon',note:'Volver al salón'},
+ {name:'Mi formación',href:'formacion.html',note:'Títulos, experiencia y CV'},
+ {name:'La biblioteca',href:'biblioteca.html',note:'Donde vive la docencia'},
+ {name:'Caja de herramientas',href:'herramientas.html',note:'Lo que uso todos los días'},
+ {name:'Escríbeme',href:'mailto:sandra36235@gmail.com?subject=Hola%20Sandra',note:'Respondo, lo prometo'},
+ {name:'Apagar',action:'shutdown',note:'(mentira, no se puede)'}];
+export const NOTES=[
+ {text:'Los datos no mienten. Los gráficos de torta 3D, a veces sí.',color:'#FFEDAD',rot:-3},
+ {text:'Recordatorio: sacar a Puyol a las 6. No negociable.',color:'#e8b9b5',rot:2.5},
+ {text:'Si un tablero necesita manual, no es un buen tablero.',color:'#C8D9EC',rot:-1.5}];
+export const TRASH=[
+ {name:'grafico_de_torta_3D_final_FINAL.xlsx',why:'Diecisiete porciones y ninguna se entendía.'},
+ {name:'reporte_con_47_colores.pbix',why:'Ahora uso paletas. De nada.'},
+ {name:'excel_con_celdas_combinadas.xlsx',why:'Las celdas combinadas son el enemigo.'},
+ {name:'eje_que_no_empieza_en_cero.png',why:'Exageraba un 2 % como si fuera un 200 %.'}];
+export const PUYOL_MOODS=['Puyol.exe está durmiendo. No molestar.','Puyol.exe pide galleta. Error 404: galleta no encontrada.','Puyol.exe está vigilando tus KPIs.','Puyol.exe se actualizó: ahora más esponjoso.'];

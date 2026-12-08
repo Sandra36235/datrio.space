@@ -1,83 +1,147 @@
 // Datrio OS: the desktop on Sandra's monitor, opened full screen in HTML.
-import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,DOCK} from './datrio-os-data.js?v=1';
+// Icons, notes and windows can be dragged; windows minimise to the taskbar.
+import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,WALLPAPER,START_MENU,NOTES,TRASH,PUYOL_MOODS} from './datrio-os-data.js?v=2';
 
-let root=null,onCloseCb=null,lastFocus=null,clockTimer=0,prevOverflow='';
+let root=null,onCloseCb=null,lastFocus=null,clockTimer=0,toastTimer=0,prevOverflow='',z=10,cascade=0,mood=0;
+const wins=new Map();// key -> {el,tab,title}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const em=s=>esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
-const folderIcon=(color)=>`<span class="os-folder-ico" style="--f:${color}" aria-hidden="true"><i></i><b></b></span>`;
-// Light covers get dark lettering.
 const ink=c=>['#efd88e','#c8d9ec','#8fa4d6','#ffedad'].includes(c.toLowerCase())?'#3D2722':'#fff';
+const folderIcon=c=>`<span class="os-folder-ico" style="--f:${c}" aria-hidden="true"><i></i><b></b></span>`;
 const fileIcon=k=>`<span class="os-file-ico os-ico-${k}" aria-hidden="true"></span>`;
-
+const phone=()=>matchMedia('(max-width:640px)').matches;
+const POS_KEY='datrio-os-pos';
 function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild}
 function clock(){const c=root?.querySelector('.os-clock');if(c)c.textContent=new Date().toLocaleTimeString('es-BO',{hour:'2-digit',minute:'2-digit'})}
+function loadPos(){try{return JSON.parse(sessionStorage.getItem(POS_KEY))||{}}catch{return{}}}
+function savePos(id,x,y){const p=loadPos();p[id]=[x,y];try{sessionStorage.setItem(POS_KEY,JSON.stringify(p))}catch{}}
 
 export function isOSOpen(){return !!root}
 
 export function openOS({onClose}={}){
  if(root)return;onCloseCb=onClose||null;lastFocus=document.activeElement;
- root=el(`<div class="datrio-os" role="dialog" aria-modal="true" aria-label="Datrio OS, la compu de Sandra">
-  <header class="os-bar"><strong>Datrio OS</strong><span class="os-clock"></span><button type="button" class="os-exit">Salir ✕</button></header>
+ const icons=[...FOLDERS.map((f,i)=>({id:'f'+i,html:`${folderIcon(f.color)}<span>${esc(f.name)}</span>`,folder:i,tip:f.hint})),
+  ...DESKTOP_EXTRAS.map((x,i)=>({id:'x'+i,html:`${fileIcon('pdf')}<span>${esc(x.name)}</span>`,href:x.href,download:x.download,tip:'Mi CV, para descargar'})),
+  {id:'trash',html:`<span class="os-trash-ico" aria-hidden="true"><i></i><b></b></span><span>Papelera</span>`,trash:true,tip:'Cosas que no volverán'}];
+ root=el(`<div class="datrio-os" role="dialog" aria-modal="true" aria-label="Datrio OS, la compu de Sandra" style="--wall:url('${WALLPAPER}')">
   <main class="os-desk">
-   <h2 class="os-hello">Mi <em>escritorio</em></h2>
-   <div class="os-icons">${FOLDERS.map((f,i)=>`<button type="button" class="os-icon" data-folder="${i}">${folderIcon(f.color)}<span>${esc(f.name)}</span></button>`).join('')}
-    ${DESKTOP_EXTRAS.map(x=>`<a class="os-icon" href="${x.href}" ${x.download?'download':''}>${fileIcon('pdf')}<span>${esc(x.name)}</span></a>`).join('')}</div>
+   <div class="os-icons">${icons.map(ic=>ic.href?`<a class="os-icon" data-id="${ic.id}" href="${ic.href}" ${ic.download?'download':''} title="${esc(ic.tip)}">${ic.html}</a>`:`<button type="button" class="os-icon" data-id="${ic.id}" ${ic.trash?'data-trash':`data-folder="${ic.folder}"`} title="${esc(ic.tip)}">${ic.html}</button>`).join('')}</div>
+   ${NOTES.map((n,i)=>`<div class="os-sticky" data-id="n${i}" style="--c:${n.color};--r:${n.rot}deg">${esc(n.text)}</div>`).join('')}
+   <button type="button" class="os-puyol" title="Tócalo"><img src="art/puyol/puyol-3.webp" alt=""><span><b>Puyol.exe</b><small>${esc(PUYOL_MOODS[0])}</small></span></button>
+   <div class="os-toast" role="status">${phone()?'¡Hola! Bienvenid@ a mi compu. Toca lo que quieras: <em>no se rompe nada</em> (creo).':'¡Hola! Bienvenid@ a mi compu. Arrastra lo que quieras: <em>no se rompe nada</em> (creo).'}</div>
    <div class="os-layer"></div>
   </main>
-  <nav class="os-dock" aria-label="Accesos">${DOCK.map(d=>`<a href="${d.href}">${esc(d.name)}</a>`).join('')}</nav>
+  <nav class="os-start" hidden aria-label="Menú inicio"><div class="os-start-head"><img src="brand/datrio_avatar.svg?v=2" alt=""><span><b>Sandra Abasto</b><small>datos · docencia · café</small></span></div>
+   ${START_MENU.map(s=>s.href?`<a href="${s.href}"><b>${esc(s.name)}</b><small>${esc(s.note)}</small></a>`:`<button type="button" data-action="${s.action}"><b>${esc(s.name)}</b><small>${esc(s.note)}</small></button>`).join('')}</nav>
+  <footer class="os-taskbar"><button type="button" class="os-startbtn" aria-expanded="false" aria-label="Menú inicio"><img src="brand/datrio_logotipo_mantequilla.svg?v=2" alt="datrio"><span aria-hidden="true">✦</span></button>
+   <div class="os-tabs"></div><span class="os-clock"></span><button type="button" class="os-exit">Salir ✕</button></footer>
  </div>`);
  document.body.append(root);prevOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
  clock();clockTimer=setInterval(clock,20000);
  root.querySelector('.os-exit').onclick=closeOS;
- root.querySelectorAll('[data-folder]').forEach(b=>b.onclick=()=>openFolder(+b.dataset.folder));
+ const startBtn=root.querySelector('.os-startbtn'),menu=root.querySelector('.os-start');
+ startBtn.onclick=()=>toggleStart(menu.hidden);
+ menu.querySelector('[data-action="shutdown"]').onclick=()=>{toggleStart(false);shutdown()};
+ root.querySelector('.os-desk').addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('.os-start'))toggleStart(false)});
+ root.querySelector('.os-puyol').onclick=e=>{const b=e.currentTarget;mood=(mood+1)%PUYOL_MOODS.length;b.querySelector('small').textContent=PUYOL_MOODS[mood];b.classList.remove('wag');void b.offsetWidth;b.classList.add('wag')};
+ layoutIcons();
+ root.querySelectorAll('.os-icon').forEach(ic=>draggable(ic,ic,()=>{if(ic.dataset.trash!==undefined)openTrash();else if(ic.dataset.folder)openFolder(+ic.dataset.folder)}));
+ root.querySelectorAll('.os-sticky').forEach(n=>draggable(n,n,null));
  document.addEventListener('keydown',onKey,true);
+ toastTimer=setTimeout(()=>root?.querySelector('.os-toast')?.classList.add('gone'),6000);
  requestAnimationFrame(()=>{root?.classList.add('on');root?.querySelector('.os-icon')?.focus()});
 }
 
 export function closeOS(){
- if(!root)return;document.removeEventListener('keydown',onKey,true);clearInterval(clockTimer);
- root.remove();root=null;document.body.style.overflow=prevOverflow;
+ if(!root)return;document.removeEventListener('keydown',onKey,true);clearInterval(clockTimer);clearTimeout(toastTimer);
+ root.remove();root=null;wins.clear();cascade=0;document.body.style.overflow=prevOverflow;
  lastFocus?.focus?.();const cb=onCloseCb;onCloseCb=null;cb?.();
 }
 
-// Esc closes the top layer only: card/photo → window → the OS.
-function onKey(e){
- if(!root)return;
- if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const layers=root.querySelectorAll('.os-win');if(layers.length)closeWin(layers[layers.length-1]);else closeOS();return}
- const viewer=root.querySelector('.os-viewer');
- if(viewer&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();viewer._step(e.key==='ArrowRight'?1:-1)}
+function toggleStart(open){const menu=root.querySelector('.os-start'),b=root.querySelector('.os-startbtn');menu.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open)menu.querySelector('a,button')?.focus()}
+
+// Icons start in columns down the left; saved positions win (desktop only).
+function layoutIcons(){
+ if(phone())return;
+ const saved=loadPos(),desk=root.querySelector('.os-desk');
+ const rows=Math.max(3,Math.floor((desk.clientHeight-40)/118));
+ root.querySelectorAll('.os-icon').forEach((ic,i)=>{const p=saved[ic.dataset.id]||[24+Math.floor(i/rows)*124,20+(i%rows)*118];ic.style.left=p[0]+'px';ic.style.top=p[1]+'px'});
+ root.querySelectorAll('.os-sticky').forEach((n,i)=>{const p=saved[n.dataset.id]||[desk.clientWidth-270-(i%2)*46,28+i*150];n.style.left=p[0]+'px';n.style.top=p[1]+'px'});
 }
 
-function closeWin(w){const opener=w._opener;w.remove();opener?.focus?.()}
+// Drag with the pointer; a press without movement counts as a click (onTap).
+function draggable(item,handle,onTap,isWin){
+ handle.addEventListener('pointerdown',e=>{
+  if(e.button>0||e.target.closest('.os-winbtns'))return;
+  if(isWin)focusWin(item);
+  if(phone()&&(isWin||item.classList.contains('os-icon')))return;
+  if(isWin&&item.classList.contains('max'))return;
+  const r=item.getBoundingClientRect(),desk=root.querySelector('.os-desk').getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;let moved=false;
+  const move=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<5)return;if(!moved){moved=true;item.classList.add('dragging')}
+   const x=Math.min(Math.max(ev.clientX-desk.left-dx,-r.width+80),desk.width-60),y=Math.min(Math.max(ev.clientY-desk.top-dy,0),desk.height-40);item.style.left=x+'px';item.style.top=y+'px'};
+  const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);item.classList.remove('dragging');
+   if(moved&&!isWin)savePos(item.dataset.id,parseFloat(item.style.left),parseFloat(item.style.top));item._dragged=moved};
+  addEventListener('pointermove',move);addEventListener('pointerup',up);
+ });
+ if(onTap)item.addEventListener('click',e=>{if(item._dragged){item._dragged=false;e.preventDefault();return}if(item.tagName==='A')return;e.preventDefault();onTap()});
+ else if(!isWin)item.addEventListener('click',e=>{if(item._dragged){item._dragged=false;e.preventDefault()}});
+}
 
-function win(title,body,cls=''){
- const layer=root.querySelector('.os-layer');
- const w=el(`<section class="os-win ${cls}" role="dialog" aria-label="${esc(title)}"><header><span class="os-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>${esc(title)}</strong><button type="button" class="os-close" aria-label="Cerrar ${esc(title)}">✕</button></header><div class="os-body"></div></section>`);
- w._opener=document.activeElement;w.querySelector('.os-body').append(...(Array.isArray(body)?body:[body]));
- w.querySelector('.os-close').onclick=()=>closeWin(w);layer.append(w);w.querySelector('.os-close').focus();return w}
+// Esc: start menu → top window → the OS.
+function onKey(e){
+ if(!root)return;
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();
+  if(!root.querySelector('.os-start').hidden)return toggleStart(false);
+  const top=topWin();if(top)return closeWin(top.dataset.key);return closeOS()}
+ const viewer=topWin()?.querySelector('.os-viewer');
+ if(viewer&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();viewer._step(e.key==='ArrowRight'?1:-1)}
+}
+function topWin(){let best=null;for(const {el} of wins.values())if(!el.classList.contains('min')&&(!best||+el.style.zIndex>+best.style.zIndex))best=el;return best}
+
+function win(key,title,body,cls=''){
+ const had=wins.get(key);if(had){restoreWin(key);return had.el}
+ const w=el(`<section class="os-win ${cls}" role="dialog" aria-label="${esc(title)}" data-key="${esc(key)}"><header><strong>${esc(title)}</strong><span class="os-winbtns"><button type="button" class="os-min" aria-label="Minimizar ${esc(title)}">–</button><button type="button" class="os-max" aria-label="Maximizar ${esc(title)}">▢</button><button type="button" class="os-close" aria-label="Cerrar ${esc(title)}">✕</button></span></header><div class="os-body"></div></section>`);
+ w.querySelector('.os-body').append(...(Array.isArray(body)?body:[body]));
+ const desk=root.querySelector('.os-desk');
+ if(!phone()){const n=cascade++%6;w.style.left=Math.max(12,Math.round(desk.clientWidth*.2)+n*34)+'px';w.style.top=(22+n*30)+'px'}
+ w.querySelector('.os-close').onclick=()=>closeWin(key);
+ w.querySelector('.os-min').onclick=()=>minWin(key);
+ w.querySelector('.os-max').onclick=()=>{w.classList.toggle('max');focusWin(w)};
+ w.querySelector('header').addEventListener('dblclick',e=>{if(!e.target.closest('.os-winbtns'))w.classList.toggle('max')});
+ root.querySelector('.os-layer').append(w);
+ const tab=el(`<button type="button" class="os-tab">${esc(title)}</button>`);
+ tab.onclick=()=>{if(w.classList.contains('min'))restoreWin(key);else if(topWin()===w)minWin(key);else focusWin(w)};
+ root.querySelector('.os-tabs').append(tab);
+ wins.set(key,{el:w,tab,title});draggable(w,w.querySelector('header'),null,true);focusWin(w);
+ w.querySelector('.os-close').focus();return w}
+
+function focusWin(w){w.style.zIndex=++z;for(const v of wins.values())v.tab.classList.toggle('on',v.el===w&&!w.classList.contains('min'))}
+function minWin(key){const v=wins.get(key);if(!v)return;v.el.classList.add('min');v.tab.classList.remove('on');const t=topWin();if(t)focusWin(t);v.tab.focus()}
+function restoreWin(key){const v=wins.get(key);if(!v)return;v.el.classList.remove('min');focusWin(v.el)}
+function closeWin(key){const v=wins.get(key);if(!v)return;v.el.remove();v.tab.remove();wins.delete(key);const t=topWin();if(t){focusWin(t);t.querySelector('.os-close').focus()}else root.querySelector('.os-icon')?.focus()}
 
 function openFolder(i){
- const f=FOLDERS[i];root.querySelectorAll('.os-win').forEach(w=>w.remove());
- if(f.name==='Libros')return openShelf(f);
+ const f=FOLDERS[i];if(f.name==='Libros')return openShelf(f);
  const list=el(`<div class="os-files"><p class="os-hint">${esc(f.hint)}</p><div class="os-grid"></div></div>`),grid=list.querySelector('.os-grid');
  const photos=f.items.filter(x=>x.kind==='photo');
  for(const it of f.items){
   let node;
   if(it.kind==='link')node=el(`<a class="os-file" href="${it.href}" ${it.ext?'target="_blank" rel="noopener"':''}>${fileIcon(it.ext?'web':'page')}<span><b>${esc(it.name)}${it.ext?' ↗':''}</b><small>${esc(it.note||'')}</small></span></a>`);
   else if(it.kind==='photo'){node=el(`<button type="button" class="os-thumb"><img src="${it.src}" alt="${esc(it.caption)}" loading="lazy"><span>${esc(it.name)}</span></button>`);node.onclick=()=>openViewer(photos,photos.indexOf(it))}
-  else{node=el(`<button type="button" class="os-file">${fileIcon('note')}<span><b>${esc(it.name)}</b><small>Nota</small></span></button>`);node.onclick=()=>openStory(it)}
+  else{node=el(`<button type="button" class="os-file">${fileIcon('note')}<span><b>${esc(it.name)}.txt</b><small>Una nota corta</small></span></button>`);node.onclick=()=>openStory(it)}
   grid.append(node)}
- win(f.name,list,f.name==='Fotos'?'os-photos':'');
+ win('folder-'+i,f.name,list,f.name==='Fotos'?'os-photos':'');
 }
 
-function openStory(it){win(it.name+'.txt',el(`<article class="os-note"><h3>${em(it.title)}</h3><p>${esc(it.text)}</p></article>`),'os-small')}
+function openStory(it){win('note-'+it.name,it.name+'.txt',el(`<article class="os-note"><h3>${em(it.title)}</h3><p>${esc(it.text)}</p></article>`),'os-small')}
 
 function openViewer(photos,i){
  const v=el(`<div class="os-viewer"><button type="button" class="os-prev" aria-label="Foto anterior">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="os-next" aria-label="Foto siguiente">›</button></div>`);
  const show=()=>{const p=photos[i];v.querySelector('img').src=p.src;v.querySelector('img').alt=p.caption;v.querySelector('figcaption').textContent=p.caption+' · '+(i+1)+'/'+photos.length};
  v._step=d=>{i=(i+d+photos.length)%photos.length;show()};
  v.querySelector('.os-prev').onclick=()=>v._step(-1);v.querySelector('.os-next').onclick=()=>v._step(1);show();
- win('Fotos',v,'os-small os-view');
+ if(wins.get('viewer'))closeWin('viewer');
+ win('viewer','Visor de fotos',v,'os-small os-view');
 }
 
 function openShelf(f){
@@ -85,7 +149,11 @@ function openShelf(f){
  for(const s of SHELVES){const row=el(`<div class="os-shelf"><h3>${esc(s)}</h3><div class="os-books"></div></div>`),books=row.querySelector('.os-books');
   for(const b of BOOKS.filter(x=>x.shelf===s)){const sp=el(`<button type="button" class="os-spine" style="--b:${b.color};--t:${ink(b.color)}"><span>${esc(b.title)}</span></button>`);sp.onclick=()=>openBook(b);books.append(sp)}
   wrap.append(row)}
- win(f.name,wrap,'os-library');
+ win('shelf',f.name,wrap,'os-library');
 }
 
-function openBook(b){win(b.title,el(`<article class="os-note os-book" style="--b:${b.color};--t:${ink(b.color)}"><span class="os-cover" aria-hidden="true">${esc(b.title)}</span><div><h3>${esc(b.title)}</h3><p class="os-author">${esc(b.author)}</p><p>${esc(b.why)}</p></div></article>`),'os-small')}
+function openBook(b){win('book-'+b.title,b.title,el(`<article class="os-note os-book" style="--b:${b.color};--t:${ink(b.color)}"><span class="os-cover" aria-hidden="true">${esc(b.title)}</span><div><h3>${esc(b.title)}</h3><p class="os-author">${esc(b.author)}</p><p>${esc(b.why)}</p></div></article>`),'os-small')}
+
+function openTrash(){win('trash','Papelera',el(`<div class="os-files"><p class="os-hint">Cosas que borré y no extraño. <em>¿Vaciar la papelera?</em> No: me recuerdan lo que no quiero repetir.</p><ul class="os-trash">${TRASH.map(t=>`<li>${fileIcon('x')}<span><b>${esc(t.name)}</b><small>${esc(t.why)}</small></span></li>`).join('')}</ul></div>`),'os-small')}
+
+function shutdown(){const box=el(`<article class="os-note"><h3>¿Apagar? <em>Jamás.</em></h3><p>Las ideas no tienen botón de off. Pero si ya te vas, te acompaño a la salida.</p><button type="button" class="os-cta">Salir del escritorio</button></article>`);box.querySelector('.os-cta').onclick=closeOS;win('shutdown','Apagar',box,'os-small')}
