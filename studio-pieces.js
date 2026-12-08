@@ -113,10 +113,11 @@ export function studioDesk(g){
 function puyolPhoto(mesh,src){if(typeof window==='undefined')return;new T.TextureLoader().load(new URL('./'+src,import.meta.url).href,t=>{t.colorSpace=T.SRGBColorSpace;mesh.material=new T.MeshStandardMaterial({map:t,roughness:.6})})}
 
 /* ---------------------------------------------------------------- chair */
-export function studioChair(g,x=-.3,z=-1.4,ry=0){
+// low: a shorter back, so whoever sits there (Sandra) is seen, not hidden.
+export function studioChair(g,x=-.3,z=-1.4,ry=0,low=false){
  const ch=grp(g,x,0,z,ry);ch.name='study-chair';const v=velvet();
  add(ch,new T.CapsuleGeometry(.36,.4,6,16),v,0,.76,0).rotation.z=Math.PI/2;
- const back=add(ch,new T.CapsuleGeometry(.34,.5,6,16),v,0,1.32,-.38);back.scale.set(1,1,.42);
+ const back=add(ch,new T.CapsuleGeometry(.34,.5,6,16),v,0,low?1.12:1.32,-.38);back.scale.set(1,low?.55:1,.42);
  for(const s of [-1,1]){box(ch,.06,.04,.42,P.ink,s*.46,.98,-.02);box(ch,.04,.2,.04,P.ink,s*.46,.86,-.12)}
  cyl(ch,.05,.05,.5,'#cfc8c0',0,.42,0,12);cyl(ch,.09,.09,.08,P.ink,0,.64,0,12);
  for(let k=0;k<5;k++){const a=k/5*Math.PI*2;const leg=box(ch,.06,.05,.5,P.ink,Math.sin(a)*.24,.14,Math.cos(a)*.24);leg.rotation.y=a;ball(ch,.055,P.ink,Math.sin(a)*.48,.06,Math.cos(a)*.48)}
@@ -224,16 +225,33 @@ function osTexture(){return canvas((c,w,h)=>{
 export function sandraBack(g,x=1.3,z=1.35){
  const s=grp(g,x,0,z);s.name='sandra-back';
  const blouse=new T.MeshPhysicalMaterial({color:'#fbf3e6',roughness:.7,sheen:.6,sheenColor:new T.Color('#ffffff')});
- const skin=mat('#e9b896',.6),hair=new T.MeshPhysicalMaterial({color:'#4a2a20',roughness:.5,sheen:.8,sheenColor:new T.Color('#8a5a44'),sheenRoughness:.4});
+ const skin=mat('#e9b896',.6);
  const limb=(a,b,r,m)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),len=A.distanceTo(B);const o=add(s,new T.CapsuleGeometry(r,len,6,14),m,0,0,0);o.position.copy(A).lerp(B,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().sub(A).normalize());return o};
  const hips=add(s,new T.SphereGeometry(.34,24,16),mat('#3d4a6b',.7),0,1.2,.05);hips.scale.set(1.15,.55,1);
  const torso=add(s,new T.CapsuleGeometry(.3,.5,8,20),blouse,0,1.66,.02);torso.scale.set(1.18,1,.72);
  add(s,new T.CylinderGeometry(.075,.085,.16,14),skin,0,2.12,0);
  const head=grp(s,0,2.38,-.02);add(head,new T.SphereGeometry(.24,24,18),skin,0,0,0).scale.set(.95,1.05,1);
- // Hair: a full crown, then long soft lengths down the back and over the shoulders.
- add(head,new T.SphereGeometry(.27,26,18),hair,0,.04,.035).scale.set(1,1.02,1);
- const back=add(s,new T.CapsuleGeometry(.22,.62,8,18),hair,0,1.96,.17);back.scale.set(1.28,1,.5);
- for(const sx of [-1,1]){const lock=add(s,new T.CapsuleGeometry(.085,.5,6,12),hair,sx*.24,2.0,.06);lock.rotation.z=sx*.12;lock.rotation.x=-.08}
+ // Hair: a rounded crown and a long wavy curtain with curled ends, strand texture and a cherry bow.
+ const strands=canvas((c,w,h)=>{c.fillStyle='#4e2c20';c.fillRect(0,0,w,h);
+  // Soft strand groups: wide, low-contrast bands that follow the waves.
+  for(let i=0;i<90;i++){const x=Math.random()*w,wd=3+Math.random()*7;c.strokeStyle=Math.random()<.55?'rgba(120,72,48,.35)':'rgba(40,20,14,.3)';c.lineWidth=wd;c.beginPath();c.moveTo(x,0);
+   for(let y=0;y<=h;y+=8)c.lineTo(x+Math.sin(y*.03+i*.7)*10,y);c.stroke()}
+  const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,220,180,0)');g.addColorStop(.2,'rgba(255,220,180,.22)');g.addColorStop(.32,'rgba(255,220,180,0)');g.addColorStop(.6,'rgba(255,220,180,.1)');g.addColorStop(.7,'rgba(255,220,180,0)');c.fillStyle=g;c.fillRect(0,0,w,h)},256,256);
+ if(strands&&strands.wrapS!==undefined){strands.wrapS=strands.wrapT=T.RepeatWrapping;strands.repeat?.set(2,1)}
+ const hairM=new T.MeshStandardMaterial({color:'#ffffff',map:strands,roughness:.5,side:T.DoubleSide});
+ const crown=add(head,new T.SphereGeometry(.275,32,22),hairM,0,.045,.03);crown.scale.set(1,1.04,1.06);
+ // Curtain: an open cylinder around the back, wider at the shoulders, softly waved,
+ // longer in the middle (a U-shaped hem) and curling inward at the tips.
+ const top=2.42,bot=1.6,H=top-bot,cur=new T.CylinderGeometry(.27,.37,H,48,20,true,-1.95,3.9),pos=cur.attributes.position,v=new T.Vector3();
+ for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i);const t=(H/2-v.y)/H,th=Math.atan2(v.x,v.z);
+  let r=Math.hypot(v.x,v.z)+Math.sin(t*8.5+th*1.5)*.028*t+Math.sin(th*9)*.006;
+  if(t>.82)r-=(t-.82)/.18*.06;// tips turn in
+  const drop=t*t*.16*Math.cos(th*.8);pos.setXYZ(i,Math.sin(th)*r,v.y-drop,Math.cos(th)*r)}
+ cur.computeVertexNormals();add(s,cur,hairM,0,(top+bot)/2,0);
+ // A cherry bow clipped at the back, Datrio colours.
+ const bowM=mat('#8E1825',.45),bow=grp(head,0,.14,.29);
+ for(const sx of [-1,1]){const w=add(bow,new T.SphereGeometry(.075,16,12),bowM,sx*.075,0,0);w.scale.set(1.25,.8,.45);w.rotation.z=sx*.25}
+ add(bow,new T.SphereGeometry(.035,12,10),bowM,0,0,.01);
  // Arms reach forward to the keyboard.
  for(const sx of [-1,1]){limb([sx*.38,1.93,0],[sx*.46,1.56,-.32],.085,blouse);limb([sx*.46,1.56,-.32],[sx*.2,1.44,-.74],.075,blouse);add(s,new T.SphereGeometry(.065,14,10),skin,sx*.18,1.43,-.8)}
  s.userData.head=head;return s}
