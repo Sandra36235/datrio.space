@@ -3,6 +3,8 @@
  position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;color:var(--choc);font-family:'Segoe UI',Arial,sans-serif;
  background:#8fb9ec var(--wall) center/cover no-repeat;opacity:0;transform:scale(.97);transition:opacity .28s ease,transform .28s ease;overflow:hidden}
 .datrio-os.on{opacity:1;transform:none}
+.datrio-os.zoom{opacity:1;transform-origin:0 0;transition:transform .55s cubic-bezier(.6,.05,.25,1),border-radius .55s;border-radius:6px}
+.datrio-os.zoom.on{border-radius:0}
 .datrio-os em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500}
 .os-desk{position:relative;flex:1;overflow:hidden}
 /* Watermark: the Datrio signature, floating in the sky */
@@ -30,7 +32,23 @@
 /* ---------- sticky notes and Puyol.exe ---------- */
 .os-sticky{position:absolute;width:190px;padding:18px 16px 16px;background:var(--c);border:3px solid var(--choc);box-shadow:5px 5px 0 var(--choc);transform:rotate(var(--r));font:italic 500 17px/1.3 Fraunces,Georgia,serif;cursor:grab;touch-action:none;user-select:none}
 .os-sticky::before{content:'';position:absolute;left:50%;top:-10px;width:64px;height:20px;margin-left:-32px;background:rgba(255,255,255,.6);border:2px solid rgba(61,39,34,.25);transform:rotate(-4deg)}
-.os-sticky.dragging{cursor:grabbing;transform:rotate(0) scale(1.04);z-index:6}
+.os-sticky.dragging{cursor:grabbing;transform:rotate(0) scale(1.04)!important;z-index:6}
+.os-sticky{animation:osSway 6s ease-in-out var(--d,0s) infinite}
+.os-sticky:hover,.os-sticky.dragging{animation-play-state:paused}
+@keyframes osSway{50%{transform:rotate(calc(var(--r) * -.6)) translateY(-3px)}}
+.os-sticky p{margin:0}.os-sticky cite{display:block;margin-top:10px;font:700 12px 'Segoe UI',Arial;font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:var(--cherry)}
+.os-sticky-label{display:block;margin-bottom:8px;font:800 11px 'Segoe UI',Arial;font-style:normal;text-transform:uppercase;letter-spacing:.1em;color:var(--cherry)}
+.os-quotes{width:230px;cursor:pointer}.os-quotes .os-q{font-size:19px;min-height:4.2em}
+.os-quotes.flip{animation:osFlip .44s ease}
+@keyframes osFlip{50%{transform:rotate(var(--r)) rotateX(90deg)}}
+.os-dots-q{display:flex;gap:4px;margin-top:10px}.os-dots-q i{width:7px;height:7px;border-radius:50%;background:rgba(61,39,34,.2)}.os-dots-q i.on{background:var(--cherry)}
+.os-coffee{width:210px;text-align:center}.os-coffee .os-big{font:800 20px/1.15 'Segoe UI',Arial;font-style:normal;text-transform:uppercase;color:var(--cherry)}
+.os-coffee small{display:block;margin:6px 0 0;font-size:14px}.os-coffee .os-cta{display:inline-block;margin-top:10px;text-decoration:none;font-style:normal}
+.os-cup{position:relative;display:block;width:44px;height:34px;margin:0 auto 10px;border:3px solid var(--choc);border-top:0;border-radius:0 0 14px 14px;background:var(--paper)}
+.os-cup::after{content:'';position:absolute;right:-14px;top:5px;width:10px;height:13px;border:3px solid var(--choc);border-left:0;border-radius:0 8px 8px 0}
+.os-cup i{position:absolute;bottom:38px;width:4px;height:14px;border-radius:4px;background:rgba(61,39,34,.35);animation:osSteam 2.4s ease-in-out infinite}
+.os-cup i:nth-child(1){left:9px}.os-cup i:nth-child(2){left:19px;animation-delay:.5s}.os-cup i:nth-child(3){left:29px;animation-delay:1s}
+@keyframes osSteam{0%{opacity:0;transform:translateY(6px) scaleY(.6)}50%{opacity:1}100%{opacity:0;transform:translateY(-8px) scaleY(1.1)}}
 .os-puyol{position:absolute;right:20px;bottom:18px;display:flex;align-items:center;gap:12px;max-width:300px;padding:10px 14px 10px 10px;border:3px solid var(--choc);border-radius:18px;background:var(--paper);box-shadow:5px 5px 0 var(--choc);text-align:left;cursor:pointer;font:inherit;color:var(--choc)}
 .os-puyol img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--choc);background:var(--columbia)}
 .os-puyol b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--cherry)}
@@ -116,8 +134,9 @@
  .os-icons{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 4px;padding:20px 10px;pointer-events:auto}
  .os-icon{position:static;width:auto}
  .os-sticky{display:none}
- .os-icons+.os-sticky{display:block;position:static;margin:0 auto;width:min(250px,78%)}
- .os-puyol{right:12px;left:12px;bottom:12px;max-width:none}
+ .os-quotes,.os-coffee,.os-sticky[data-id="n1"]{display:block;position:static;margin:6px auto 18px;width:min(260px,78%)}
+ .os-desk{overflow-y:auto}
+ .os-puyol{position:static;display:flex;margin:0 12px 18px;max-width:none}
  .os-desk::before{top:auto;bottom:110px;right:16px;font-size:72px}
  .os-toast{top:auto;bottom:100px}
  .os-win,.os-win.os-small,.os-view{left:0!important;top:0!important;width:100%!important;height:100%;max-height:none;border-radius:0;border-width:0;box-shadow:none}
@@ -130,4 +149,4 @@
  .os-startbtn{padding:0 10px}.os-startbtn img{height:18px}
  .os-start{width:calc(100% - 20px)}
 }
-@media (prefers-reduced-motion:reduce){.datrio-os,.os-win,.os-spine,.os-file,.os-folder-ico,.os-start,.os-toast{transition:none;animation:none}}
+@media (prefers-reduced-motion:reduce){.os-sticky,.os-cup i,.os-quotes.flip,.datrio-os,.os-win,.os-spine,.os-file,.os-folder-ico,.os-start,.os-toast{transition:none;animation:none}}

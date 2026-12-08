@@ -1,8 +1,8 @@
 // Datrio OS: the desktop on Sandra's monitor, opened full screen in HTML.
 // Icons, notes and windows can be dragged; windows minimise to the taskbar.
-import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,WALLPAPER,START_MENU,NOTES,TRASH,PUYOL_MOODS} from './datrio-os-data.js?v=2';
+import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,WALLPAPER,START_MENU,NOTES,TRASH,PUYOL_MOODS} from './datrio-os-data.js?v=3';
 
-let root=null,onCloseCb=null,lastFocus=null,clockTimer=0,toastTimer=0,prevOverflow='',z=10,cascade=0,mood=0;
+let quoteTimer=0,fromRect=null,closing=false,root=null,onCloseCb=null,lastFocus=null,clockTimer=0,toastTimer=0,prevOverflow='',z=10,cascade=0,mood=0;
 const wins=new Map();// key -> {el,tab,title}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const em=s=>esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
@@ -18,15 +18,15 @@ function savePos(id,x,y){const p=loadPos();p[id]=[x,y];try{sessionStorage.setIte
 
 export function isOSOpen(){return !!root}
 
-export function openOS({onClose}={}){
- if(root)return;onCloseCb=onClose||null;lastFocus=document.activeElement;
+export function openOS({onClose,from}={}){
+ if(root)return;closing=false;fromRect=from&&!reducedMotion()?from:null;onCloseCb=onClose||null;lastFocus=document.activeElement;
  const icons=[...FOLDERS.map((f,i)=>({id:'f'+i,html:`${folderIcon(f.color)}<span>${esc(f.name)}</span>`,folder:i,tip:f.hint})),
   ...DESKTOP_EXTRAS.map((x,i)=>({id:'x'+i,html:`${fileIcon('pdf')}<span>${esc(x.name)}</span>`,href:x.href,download:x.download,tip:'Mi CV, para descargar'})),
   {id:'trash',html:`<span class="os-trash-ico" aria-hidden="true"><i></i><b></b></span><span>Papelera</span>`,trash:true,tip:'Cosas que no volverán'}];
  root=el(`<div class="datrio-os" role="dialog" aria-modal="true" aria-label="Datrio OS, la compu de Sandra" style="--wall:url('${WALLPAPER}')">
   <main class="os-desk">
    <div class="os-icons">${icons.map(ic=>ic.href?`<a class="os-icon" data-id="${ic.id}" href="${ic.href}" ${ic.download?'download':''} title="${esc(ic.tip)}">${ic.html}</a>`:`<button type="button" class="os-icon" data-id="${ic.id}" ${ic.trash?'data-trash':`data-folder="${ic.folder}"`} title="${esc(ic.tip)}">${ic.html}</button>`).join('')}</div>
-   ${NOTES.map((n,i)=>`<div class="os-sticky" data-id="n${i}" style="--c:${n.color};--r:${n.rot}deg">${esc(n.text)}</div>`).join('')}
+   ${NOTES.map(noteHTML).join('')}
    <button type="button" class="os-puyol" title="Tócalo"><img src="art/puyol/puyol-3.webp" alt=""><span><b>Puyol.exe</b><small>${esc(PUYOL_MOODS[0])}</small></span></button>
    <div class="os-toast" role="status">${phone()?'¡Hola! Bienvenid@ a mi compu. Toca lo que quieras: <em>no se rompe nada</em> (creo).':'¡Hola! Bienvenid@ a mi compu. Arrastra lo que quieras: <em>no se rompe nada</em> (creo).'}</div>
    <div class="os-layer"></div>
@@ -47,13 +47,21 @@ export function openOS({onClose}={}){
  layoutIcons();
  root.querySelectorAll('.os-icon').forEach(ic=>draggable(ic,ic,()=>{if(ic.dataset.trash!==undefined)openTrash();else if(ic.dataset.folder)openFolder(+ic.dataset.folder)}));
  root.querySelectorAll('.os-sticky').forEach(n=>draggable(n,n,null));
+ startQuotes();
  document.addEventListener('keydown',onKey,true);
  toastTimer=setTimeout(()=>root?.querySelector('.os-toast')?.classList.add('gone'),6000);
- requestAnimationFrame(()=>{root?.classList.add('on');root?.querySelector('.os-icon')?.focus()});
+ // Grow out of the 3D monitor: start at the screen's rectangle, end full screen.
+ if(fromRect){root.classList.add('zoom');root.style.transform=shrink(fromRect)}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!root)return;root.classList.add('on');root.style.transform='';root.querySelector('.os-icon')?.focus({preventScroll:true})}));
 }
 
 export function closeOS(){
- if(!root)return;document.removeEventListener('keydown',onKey,true);clearInterval(clockTimer);clearTimeout(toastTimer);
+ if(!root||closing)return;
+ if(fromRect){closing=true;root.classList.remove('on');root.style.transform=shrink(fromRect);setTimeout(finishClose,520);return}
+ finishClose()}
+function shrink(r){return `translate(${r.x}px,${r.y}px) scale(${r.w/innerWidth},${r.h/innerHeight})`}
+function finishClose(){
+ if(!root)return;closing=false;document.removeEventListener('keydown',onKey,true);clearInterval(clockTimer);clearInterval(quoteTimer);clearTimeout(toastTimer);
  root.remove();root=null;wins.clear();cascade=0;document.body.style.overflow=prevOverflow;
  lastFocus?.focus?.();const cb=onCloseCb;onCloseCb=null;cb?.();
 }
@@ -66,7 +74,8 @@ function layoutIcons(){
  const saved=loadPos(),desk=root.querySelector('.os-desk');
  const rows=Math.max(3,Math.floor((desk.clientHeight-40)/118));
  root.querySelectorAll('.os-icon').forEach((ic,i)=>{const p=saved[ic.dataset.id]||[24+Math.floor(i/rows)*124,20+(i%rows)*118];ic.style.left=p[0]+'px';ic.style.top=p[1]+'px'});
- root.querySelectorAll('.os-sticky').forEach((n,i)=>{const p=saved[n.dataset.id]||[desk.clientWidth-270-(i%2)*46,28+i*150];n.style.left=p[0]+'px';n.style.top=p[1]+'px'});
+ const W=desk.clientWidth,H=desk.clientHeight,spots=[[W-250,26],[W-490,60],[W-540,Math.min(290,H*.48)],[W-250,Math.min(270,H*.46)]];
+ root.querySelectorAll('.os-sticky').forEach((n,i)=>{const p=saved[n.dataset.id]||spots[i%4];n.style.left=p[0]+'px';n.style.top=p[1]+'px'});
 }
 
 // Drag with the pointer; a press without movement counts as a click (onTap).
@@ -157,3 +166,19 @@ function openBook(b){win('book-'+b.title,b.title,el(`<article class="os-note os-
 function openTrash(){win('trash','Papelera',el(`<div class="os-files"><p class="os-hint">Cosas que borré y no extraño. <em>¿Vaciar la papelera?</em> No: me recuerdan lo que no quiero repetir.</p><ul class="os-trash">${TRASH.map(t=>`<li>${fileIcon('x')}<span><b>${esc(t.name)}</b><small>${esc(t.why)}</small></span></li>`).join('')}</ul></div>`),'os-small')}
 
 function shutdown(){const box=el(`<article class="os-note"><h3>¿Apagar? <em>Jamás.</em></h3><p>Las ideas no tienen botón de off. Pero si ya te vas, te acompaño a la salida.</p><button type="button" class="os-cta">Salir del escritorio</button></article>`);box.querySelector('.os-cta').onclick=closeOS;win('shutdown','Apagar',box,'os-small')}
+
+// Sticky notes: a rotating stoic quote, Whitman, a coffee invitation, a reminder.
+function noteHTML(n,i){
+ const base=`class="os-sticky os-${n.kind}" data-id="n${i}" style="--c:${n.color};--r:${n.rot}deg;--d:${i*.7}s"`;
+ if(n.kind==='quotes')return `<div ${base} role="button" tabindex="0" aria-label="Siguiente frase"><small class="os-sticky-label">${esc(n.label)} ✦</small><p class="os-q"></p><cite></cite><span class="os-dots-q">${n.quotes.map(()=>'<i></i>').join('')}</span></div>`;
+ if(n.kind==='coffee')return `<div ${base}><b class="os-cup" aria-hidden="true"><i></i><i></i><i></i></b><p class="os-big">${esc(n.text)}</p><small>${esc(n.sub)}</small><a class="os-cta" href="${n.href}">${esc(n.cta)} ↗</a></div>`;
+ return `<div ${base}><p>${esc(n.text)}</p>${n.author?`<cite>— ${esc(n.author)}</cite>`:''}</div>`}
+function startQuotes(){
+ const note=root.querySelector('.os-quotes');if(!note)return;const qs=NOTES.find(n=>n.kind==='quotes').quotes;let k=Math.floor(Math.random()*qs.length);
+ const show=(flip)=>{const q=qs[k];const set=()=>{note.querySelector('.os-q').textContent='«'+q.text+'»';note.querySelector('cite').textContent='— '+q.author;note.querySelectorAll('.os-dots-q i').forEach((d,x)=>d.classList.toggle('on',x===k))};
+  if(!flip||reducedMotion())return set();note.classList.remove('flip');void note.offsetWidth;note.classList.add('flip');setTimeout(set,220)};
+ const next=()=>{k=(k+1)%qs.length;show(true)};
+ note.addEventListener('click',()=>{if(note._dragged)return;next();clearInterval(quoteTimer);quoteTimer=setInterval(next,9000)});
+ note.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
+ show(false);if(!reducedMotion())quoteTimer=setInterval(next,9000)}
+function reducedMotion(){return matchMedia('(prefers-reduced-motion: reduce)').matches}

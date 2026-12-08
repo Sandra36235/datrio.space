@@ -99,3 +99,12 @@ console.log('All four interactive stations are reachable and restore their props
  for(const it of os.START_MENU)if(it.href&&!/^(https?:|mailto:)/.test(it.href))assert(fs.existsSync(new URL('../'+it.href.split('#')[0],import.meta.url)),'Start menu: missing '+it.href);
  assert(os.NOTES.length>=2&&os.TRASH.length>=3,'Desktop needs sticky notes and a trash bin');
  console.log('Datrio OS personality:',os.START_MENU.length,'start items,',os.NOTES.length,'notes,',os.TRASH.length,'in the trash');}
+
+// Living notes: rotating stoic quotes, Whitman's hinge, and a coffee invitation that really goes somewhere.
+{const fs=await import('node:fs');const {NOTES}=await import('../datrio-os-data.js');
+ const q=NOTES.find(n=>n.kind==='quotes');assert(q&&q.quotes.length>=5,'Need a rotating note with at least 5 quotes');
+ for(const x of q.quotes)assert(x.text&&x.author,'Quote needs text and author');
+ assert(q.quotes.filter(x=>/Marco Aurelio|Séneca|Epicteto/.test(x.author)).length>=4,'Mostly stoics');
+ assert(NOTES.some(n=>/Whitman/.test(n.author||'')),'Whitman note');
+ const c=NOTES.find(n=>n.kind==='coffee');assert(c&&c.href,'Coffee note with a link');assert(fs.existsSync(new URL('../'+c.href.split(/[?#]/)[0],import.meta.url)),'Coffee link target missing');
+ console.log('Living notes:',q.quotes.length,'quotes, coffee ->',c.href);}

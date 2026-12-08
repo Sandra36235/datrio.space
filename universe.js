@@ -3,9 +3,9 @@ import * as T from './vendor/three.module.js';
 import {mountLogo,LOGO_MS} from './brand/logo-anim.js?v=3';
 import {startTour} from './tour.js?v=pastel-23';
 import {startMobile} from './mobile.js?v=4';
-import {makeSalon,makeStudio,applySalonArt} from './rooms.js?v=pastel-23';
+import {makeSalon,makeStudio,applySalonArt} from './rooms.js?v=pastel-24';
 import {animateRoom} from './room-life.js?v=pastel-23';
-import {openOS,isOSOpen} from './datrio-os.js?v=4';
+import {openOS,isOSOpen} from './datrio-os.js?v=6';
 let stageVisible=true,lastShadow=0;
 const $=s=>document.querySelector(s),stage=$('.stage'),canvas=$('#universe'),dialog=$('#details');
 const asset=name=>`art/${name}.png`;
@@ -55,7 +55,11 @@ function enterObject(key){
 // Sandra's computer: the camera leans over her shoulder, then Datrio OS opens.
 export const COMPU_SHOT={angle:.12,elevation:.3,zoom:3.2,focus:[1.3,2.15,-.2]};
 function openComputer(){if(dialog.open||isOSOpen())return;if(active!=='estudio')chooseRoom('estudio');clearHover();setShot(COMPU_SHOT);
- setTimeout(()=>{if(!dialog.open)openOS({onClose:()=>{if(active==='estudio'&&!document.body.classList.contains('touring')&&!document.body.classList.contains('cornering'))resetView()}})},reduced?0:650)}
+ setTimeout(()=>{if(!dialog.open)openOS({from:screenRect(),onClose:()=>{if(active==='estudio'&&!document.body.classList.contains('touring')&&!document.body.classList.contains('cornering'))resetView()}})},reduced?0:850)}
+// Where the monitor's screen sits on the page, so Datrio OS can grow out of it.
+function screenRect(){const m=rooms?.estudio.getObjectByName('os-screen');if(!m||failed)return null;const b=new T.Box3().setFromObject(m),r=canvas.getBoundingClientRect();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){const v=new T.Vector3(x,y,z).project(camera),px=r.left+(v.x+1)/2*r.width,py=r.top+(1-v.y)/2*r.height;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
+ return x1>x0&&y1>y0?{x:x0,y:y0,w:x1-x0,h:y1-y0}:null}
 const ray=new T.Raycaster(),ndc=new T.Vector2();
 function pickScreen(e){if(active!=='estudio'||!rooms||failed)return null;const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);
  const hit=ray.intersectObject(rooms.estudio,true)[0];let o=hit?.object;while(o&&o!==rooms.estudio){if(o.name==='study-monitor'||o.name==='sandra-back')return 'computer';o=o.parent}return null}

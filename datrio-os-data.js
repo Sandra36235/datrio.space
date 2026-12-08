@@ -63,9 +63,17 @@ export const START_MENU=[
  {name:'Escríbeme',href:'mailto:sandra36235@gmail.com?subject=Hola%20Sandra',note:'Respondo, lo prometo'},
  {name:'Apagar',action:'shutdown',note:'(mentira, no se puede)'}];
 export const NOTES=[
- {text:'Los datos no mienten. Los gráficos de torta 3D, a veces sí.',color:'#FFEDAD',rot:-3},
- {text:'Recordatorio: sacar a Puyol a las 6. No negociable.',color:'#e8b9b5',rot:2.5},
- {text:'Si un tablero necesita manual, no es un buen tablero.',color:'#C8D9EC',rot:-1.5}];
+ {kind:'quotes',color:'#FFEDAD',rot:-3,label:'Frase del día',quotes:[
+  {text:'Lo que se interpone en el camino se convierte en el camino.',author:'Marco Aurelio'},
+  {text:'Sufrimos más en la imaginación que en la realidad.',author:'Séneca'},
+  {text:'No son las cosas las que nos perturban, sino lo que pensamos de ellas.',author:'Epicteto'},
+  {text:'No es que tengamos poco tiempo, es que perdemos mucho.',author:'Séneca'},
+  {text:'La felicidad de tu vida depende de la calidad de tus pensamientos.',author:'Marco Aurelio'},
+  {text:'Mientras aplazamos, la vida pasa.',author:'Séneca'},
+  {text:'Primero dite qué quieres ser; luego haz lo que tengas que hacer.',author:'Epicteto'}]},
+ {kind:'text',color:'#C8D9EC',rot:2,text:'Y la bisagra más pequeña de mi mano desdeña toda maquinaria.',author:'Walt Whitman, Canto a mí mismo'},
+ {kind:'coffee',color:'#e8b9b5',rot:-1.5,text:'¿Vamos por un café?',sub:'Yo invito el matcha. Tú pones la pregunta.',href:'rincon.html?zona=coffee&desde=estudio',cta:'¡Vamos!'},
+ {kind:'text',color:'#FFF8EE',rot:3,text:'Recordatorio: sacar a Puyol a las 6. No negociable.'}];
 export const TRASH=[
  {name:'grafico_de_torta_3D_final_FINAL.xlsx',why:'Diecisiete porciones y ninguna se entendía.'},
  {name:'reporte_con_47_colores.pbix',why:'Ahora uso paletas. De nada.'},

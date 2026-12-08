@@ -196,19 +196,27 @@ export function studyCorner(g){
 
 /* ------------------------------------------------- Datrio OS on screen */
 export const OS_FOLDERS=['Tableros','Proyectos','Ideas ML','Fotos','Cursos','Libros'];
+// The monitor shows the same desktop that opens in HTML: meadow, folders, notes, taskbar.
 function osTexture(){return canvas((c,w,h)=>{
- const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#a3233a');g.addColorStop(1,'#6e1020');c.fillStyle=g;c.fillRect(0,0,w,h);
- c.globalAlpha=.08;c.fillStyle='#FFEDAD';c.font='italic 700 230px Georgia';c.textAlign='center';c.fillText('datrio',w*.6,h*.72);c.globalAlpha=1;
- c.fillStyle='#3D2722';c.fillRect(0,0,w,34);c.fillStyle='#FFEDAD';c.font='700 20px Segoe UI, Arial';c.textAlign='left';c.fillText('Datrio OS',18,24);c.textAlign='right';c.fillText('✦ 09:41',w-18,24);
- OS_FOLDERS.forEach((name,i)=>{const x=70+(i%3)*150,y=80+Math.floor(i/3)*170;
-  c.fillStyle='#d9bd62';c.beginPath();c.roundRect?c.roundRect(x,y,92,18,5):c.rect(x,y,92,18);c.fill();
-  c.fillStyle='#FFEDAD';c.beginPath();c.roundRect?c.roundRect(x,y+10,120,82,8):c.rect(x,y+10,120,82);c.fill();c.strokeStyle='#3D2722';c.lineWidth=3;c.stroke();
-  c.fillStyle='#FFF8EE';c.font='600 21px Segoe UI, Arial';c.textAlign='center';c.fillText(name,x+60,y+122)});
- const wx=w-330,wy=80;c.fillStyle='#FFF8EE';c.fillRect(wx,wy,280,330);c.strokeStyle='#3D2722';c.lineWidth=4;c.strokeRect(wx,wy,280,330);
- c.fillStyle='#C8D9EC';c.fillRect(wx,wy,280,40);['#8E1825','#efd88e','#8fa4d6'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(wx+22+i*22,wy+20,7,0,7);c.fill()});
- c.fillStyle='#3D2722';c.font='700 18px Segoe UI, Arial';c.textAlign='left';c.fillText('Tableros',wx+92,wy+27);
- [[.55,'#8E1825'],[.8,'#8fa4d6'],[.4,'#efd88e'],[.95,'#8E1825'],[.7,'#8fa4d6']].forEach(([v,col],i)=>{c.fillStyle=col;c.fillRect(wx+30+i*48,wy+300-v*210,32,v*210)});
- c.fillStyle='rgba(255,248,238,.18)';c.fillRect(w/2-190,h-62,380,48);['#FFEDAD','#C8D9EC','#FFF8EE','#e8b9b5'].forEach((col,i)=>{c.fillStyle=col;c.fillRect(w/2-150+i*82,h-54,40,32)});
+ const rr=(x,y,ww,hh,r)=>{c.beginPath();c.roundRect?c.roundRect(x,y,ww,hh,r):c.rect(x,y,ww,hh)};
+ let g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3f7fd9');g.addColorStop(.6,'#8fb9ec');g.addColorStop(1,'#d6e7f7');c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.fillStyle='rgba(255,255,255,.85)';[[190,90,90,24],[240,72,60,28],[640,60,120,22],[700,44,70,26]].forEach(([x,y,a,b])=>{c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()});
+ g=c.createLinearGradient(0,280,0,h);g.addColorStop(0,'#86cc4e');g.addColorStop(1,'#2f7d22');c.fillStyle=g;
+ c.beginPath();c.moveTo(0,400);c.bezierCurveTo(200,280,450,270,640,340);c.bezierCurveTo(800,400,920,420,w,380);c.lineTo(w,h);c.lineTo(0,h);c.fill();
+ c.globalAlpha=.3;c.fillStyle='#fff';c.font='italic 700 96px Georgia';c.textAlign='right';c.fillText('datrio',w-40,150);c.globalAlpha=1;
+ const cols=['#C8D9EC','#FFEDAD','#e8b9b5','#C8D9EC','#FFEDAD','#e8b9b5'];
+ ['Tableros','Proyectos','Ideas ML','Fotos','Cursos','Libros'].forEach((name,i)=>{const x=34+Math.floor(i/4)*120,y=20+(i%4)*118;
+  c.lineWidth=4;c.strokeStyle='#3D2722';c.fillStyle=cols[i];rr(x+10,y,34,16,5);c.fill();c.stroke();
+  c.fillStyle='#3D2722';rr(x+16,y+16,84,58,8);c.fill();c.fillStyle=cols[i];rr(x+10,y+10,84,58,8);c.fill();c.stroke();
+  c.font='700 17px Segoe UI, Arial';const tw=(c.measureText?.(name)?.width||name.length*9)+20;c.fillStyle='#FFEDAD';rr(x+52-tw/2,y+76,tw,26,13);c.fill();c.lineWidth=3;c.stroke();
+  c.fillStyle='#3D2722';c.textAlign='center';c.fillText(name,x+52,y+95)});
+ [[w-260,40,'#FFEDAD',-.05],[w-450,90,'#C8D9EC',.04],[w-270,230,'#e8b9b5',-.03]].forEach(([x,y,col,r])=>{c.save();c.translate(x,y);c.rotate(r);
+  c.fillStyle='#3D2722';c.fillRect(7,7,180,120);c.fillStyle=col;c.fillRect(0,0,180,120);c.lineWidth=4;c.strokeRect(0,0,180,120);
+  c.fillStyle='rgba(61,39,34,.55)';for(let k=0;k<4;k++)c.fillRect(18,26+k*22,k===3?90:144,8);c.restore()});
+ c.fillStyle='#3D2722';c.fillRect(0,h-56,w,56);c.fillStyle='#FFEDAD';c.fillRect(0,h-56,w,4);
+ c.fillStyle='#8E1825';rr(12,h-46,150,38,19);c.fill();c.strokeStyle='#FFEDAD';c.lineWidth=3;c.stroke();
+ c.fillStyle='#FFEDAD';c.font='italic 700 24px Georgia';c.textAlign='left';c.fillText('datrio ✦',32,h-19);
+ c.textAlign='right';c.font='600 18px Segoe UI, Arial';c.fillText('09:41',w-20,h-21);
 },1024,580)}
 
 /* --------------------------------------------- Sandra, seen from behind */
