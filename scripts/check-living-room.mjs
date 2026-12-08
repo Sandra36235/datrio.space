@@ -40,6 +40,12 @@ for(const key of [...LEGO_KEYS,'sandra']){const g=studio.getObjectByName('lego-'
 let meshes=0;studio.traverse(o=>{if(o.isMesh)meshes++});assert(meshes<=450,'too many meshes: '+meshes);
 studio.userData.setHover('robot');assert(animateRoom(studio,.1,false));studio.userData.setHover(null);
 console.log('Lego studio:',LEGO_KEYS.length,'builds,',meshes,'meshes');
+const {LEGO_INFO}=await import('../studio-lego-data.js?v=1');
+for(const key of [...LEGO_KEYS,'sandra']){const d=LEGO_INFO[key];assert(d,key+': no card');
+ for(const f of ['name','title','text'])assert(typeof d[f]==='string'&&d[f].length>3,key+': '+f);
+ assert(Array.isArray(d.chips)&&d.chips.length>0,key+': chips');assert(d.link&&/^(mailto:|[a-z-]+.html)/.test(d.link.href)&&d.link.label,key+': link');}
+assert.equal(LEGO_INFO.dashboards.link.href,'estudio-powerbi.html');assert.equal(LEGO_INFO.teaching.link.href,'biblioteca.html');assert(LEGO_INFO.routes.text.includes('17'));assert(LEGO_INFO.pricing.text.includes('11'));
+console.log('Lego cards: complete');
 const {activities,createActivities}=await import('../activities.js?v=activities-6');
 const room=makeSalon(),player=new T.Group(),pu= createPoodle3D();room.add(player);player.add(pu);player.position.set(2.6,.04,2);
 const scenes=createActivities(room,player,pu);
