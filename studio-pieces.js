@@ -90,8 +90,8 @@ export function studioDesk(g){
  const scr=add(mon,new T.PlaneGeometry(2.16,1.22),new T.MeshBasicMaterial({map:osTexture()}),0,2.28,.045);scr.castShadow=false;scr.name='os-screen';
  cyl(mon,.03,.03,.32,brass,0,1.5,-.06,10);box(mon,.5,.03,.32,brass,0,1.37,-.02);
  // Keyboard and mouse.
- box(d,.95,.03,.3,'#efe7da',1.3,1.37,.35);for(let k=0;k<4;k++)box(d,.85,.008,.04,'#d8cfc0',1.3,1.388,.24+k*.07);
- ball(d,.055,'#efe7da',1.95,1.38,.4).scale.set(1,.5,1.4);
+ const kb=grp(d,1.3,1.37,.5);kb.name='study-keyboard';box(kb,.95,.03,.3,'#efe7da',0,0,0);for(let k=0;k<4;k++)box(kb,.85,.008,.04,'#d8cfc0',0,.018,-.11+k*.07);
+ ball(d,.055,'#efe7da',1.98,1.38,.55).scale.set(1,.5,1.4);
  // Open notebook with sticky notes and a pen.
  const nb=grp(d,.45,1.36,.62,-.18);box(nb,.32,.012,.44,'#fffaf1',-.165,0,0);box(nb,.32,.012,.44,'#fffaf1',.165,0,0);box(nb,.02,.016,.44,P.wine,0,0,0);
  for(let k=0;k<6;k++)box(nb,.24,.003,.008,'#c9bfb3',-.165,.008,-.15+k*.06);
@@ -113,13 +113,13 @@ export function studioDesk(g){
 function puyolPhoto(mesh,src){if(typeof window==='undefined')return;new T.TextureLoader().load(new URL('./'+src,import.meta.url).href,t=>{t.colorSpace=T.SRGBColorSpace;mesh.material=new T.MeshStandardMaterial({map:t,roughness:.6})})}
 
 /* ---------------------------------------------------------------- chair */
-// low: a shorter back, so whoever sits there (Sandra) is seen, not hidden.
+// low: a lower seat and shorter back, sized for Sandra (thighs under the desk, back and hair visible).
 export function studioChair(g,x=-.3,z=-1.4,ry=0,low=false){
- const ch=grp(g,x,0,z,ry);ch.name='study-chair';const v=velvet();
- add(ch,new T.CapsuleGeometry(.36,.4,6,16),v,0,.76,0).rotation.z=Math.PI/2;
- const back=add(ch,new T.CapsuleGeometry(.34,.5,6,16),v,0,low?1.12:1.32,-.38);back.scale.set(1,low?.55:1,.42);
- for(const s of [-1,1]){box(ch,.06,.04,.42,P.ink,s*.46,.98,-.02);box(ch,.04,.2,.04,P.ink,s*.46,.86,-.12)}
- cyl(ch,.05,.05,.5,'#cfc8c0',0,.42,0,12);cyl(ch,.09,.09,.08,P.ink,0,.64,0,12);
+ const ch=grp(g,x,0,z,ry);ch.name='study-chair';const v=velvet(),dy=0;
+ const seat=add(ch,new T.CapsuleGeometry(.36,.4,6,16),v,0,.76,0);seat.rotation.z=Math.PI/2;if(low)seat.scale.set(.5,1,1.05);
+ const back=add(ch,new T.CapsuleGeometry(.34,.5,6,16),v,0,low?.98:1.32,-.38);back.scale.set(1,low?.5:1,.42);
+ for(const s of [-1,1]){box(ch,.06,.04,.42,P.ink,s*.46,.98+dy,-.02);box(ch,.04,.2,.04,P.ink,s*.46,.86+dy,-.12)}
+ cyl(ch,.05,.05,.5+dy,'#cfc8c0',0,.42+dy/2,0,12);cyl(ch,.09,.09,.08,P.ink,0,.64+dy,0,12);
  for(let k=0;k<5;k++){const a=k/5*Math.PI*2;const leg=box(ch,.06,.05,.5,P.ink,Math.sin(a)*.24,.14,Math.cos(a)*.24);leg.rotation.y=a;ball(ch,.055,P.ink,Math.sin(a)*.48,.06,Math.cos(a)*.48)}
 }
 
@@ -231,37 +231,52 @@ function osTexture(){return canvas((c,w,h)=>{
 },1024,580)}
 
 /* --------------------------------------------- Sandra, seen from behind */
-// Seated at the desk, facing the monitor (−z), so the camera sees her back and long hair.
-export function sandraBack(g,x=1.3,z=1.35){
+// Seated at the desk, facing the monitor (−z): the camera sees her back and long hair.
+// Proportions follow a real seated person at the desk's scale (1 m ≈ 1.8 units):
+// seat 0.96, knees ~1.0 above the floor, shoulders 1.92, head centre 2.24.
+export function sandraBack(g,x=1.3,z=1.2){
  const s=grp(g,x,0,z);s.name='sandra-back';
- const blouse=new T.MeshPhysicalMaterial({color:'#fbf3e6',roughness:.7,sheen:.6,sheenColor:new T.Color('#ffffff')});
- const skin=mat('#e9b896',.6);
- const limb=(a,b,r,m)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),len=A.distanceTo(B);const o=add(s,new T.CapsuleGeometry(r,len,6,14),m,0,0,0);o.position.copy(A).lerp(B,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().sub(A).normalize());return o};
- const hips=add(s,new T.SphereGeometry(.34,24,16),mat('#3d4a6b',.7),0,1.2,.05);hips.scale.set(1.15,.55,1);
- const torso=add(s,new T.CapsuleGeometry(.3,.5,8,20),blouse,0,1.66,.02);torso.scale.set(1.18,1,.72);
- add(s,new T.CylinderGeometry(.075,.085,.16,14),skin,0,2.12,0);
- const head=grp(s,0,2.38,-.02);add(head,new T.SphereGeometry(.24,24,18),skin,0,0,0).scale.set(.95,1.05,1);
- // Hair: a rounded crown and a long wavy curtain with curled ends, strand texture and a cherry bow.
+ const blouse=new T.MeshPhysicalMaterial({color:'#fbf3e6',roughness:.72,sheen:.6,sheenColor:new T.Color('#ffffff')});
+ const skin=mat('#e9b896',.6),jeans=mat('#46557a',.8),shoeM=mat('#f6f0e6',.6),soleM=mat('#8E1825',.6);
+ const V=a=>new T.Vector3(...a);
+ // A tapered limb from A to B with rounded joints at both ends.
+ const seg=(parent,a,b,r1,r2,m,name)=>{const A=V(a),B=V(b),len=A.distanceTo(B);const o=add(parent,new T.CylinderGeometry(r2,r1,len,18,1),m,0,0,0);
+  o.position.copy(A).lerp(B,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().sub(A).normalize());if(name)o.name=name;
+  add(parent,new T.SphereGeometry(r1,16,12),m,...a);add(parent,new T.SphereGeometry(r2,16,12),m,...b);return o};
+ // Pelvis resting on the cushion.
+ const pelvis=add(s,new T.SphereGeometry(1,28,18),jeans,0,1.05,.04);pelvis.scale.set(.25,.14,.21);
+ // Legs: thighs forward under the desk, shins down to the floor, sneakers flat on it.
+ for(const [side,sx] of [['l',-1],['r',1]]){const leg=grp(s,0,0,0);leg.name='sandra-leg-'+side;
+  const hip=[sx*.12,1.04,0],knee=[sx*.13,1.03,-.72],ankle=[sx*.14,.12,-.66];
+  seg(leg,hip,knee,.1,.085,jeans,'sandra-thigh-'+side);seg(leg,knee,ankle,.08,.055,jeans);
+  const shoe=add(leg,new T.CapsuleGeometry(.055,.16,6,12),shoeM,sx*.145,.06,-.76);shoe.rotation.x=Math.PI/2;shoe.scale.set(1.15,1,1);
+  const sole=box(leg,.13,.025,.3,soleM,sx*.145,.0125,-.76);sole.castShadow=false}
+ // Torso: a lathe profile (waist, bust, shoulders), slightly flattened front to back.
+ const prof=[[.19,0],[.175,.15],[.2,.4],[.215,.55],[.205,.7],[.17,.8],[.09,.85],[.001,.87]].map(([r,y])=>new T.Vector2(r,y));
+ const torso=add(s,new T.LatheGeometry(prof,32),blouse,0,1.08,.04);torso.scale.set(1.15,1,.68);
+ for(const sx of [-1,1])add(s,new T.SphereGeometry(.085,16,12),blouse,sx*.23,1.89,.02);
+ add(s,new T.CylinderGeometry(.052,.06,.18,16),skin,0,2.02,.02);
+ const head=grp(s,0,2.24,0);add(head,new T.SphereGeometry(.2,28,20),skin,0,0,0).scale.set(.93,1.05,.98);
+ // Arms: shoulder → elbow just past the desk edge → wrists and hands on the keyboard.
+ for(const [side,sx] of [['l',-1],['r',1]]){const arm=grp(s,0,0,0);arm.name='sandra-arm-'+side;
+  const sh=[sx*.24,1.9,-.02],el=[sx*.31,1.46,-.24],wr=[sx*.17,1.43,-.67];
+  seg(arm,sh,el,.068,.056,blouse);seg(arm,el,wr,.054,.04,skin);
+  const hand=add(arm,new T.SphereGeometry(.06,16,12),skin,sx*.155,1.415,-.75);hand.scale.set(.85,.45,1.3);hand.name='sandra-hand-'+side}
+ // Hair: a rounded crown and a long wavy curtain with a U-shaped hem, strand texture and a cherry bow.
  const strands=canvas((c,w,h)=>{c.fillStyle='#4e2c20';c.fillRect(0,0,w,h);
-  // Soft strand groups: wide, low-contrast bands that follow the waves.
-  for(let i=0;i<90;i++){const x=Math.random()*w,wd=3+Math.random()*7;c.strokeStyle=Math.random()<.55?'rgba(120,72,48,.35)':'rgba(40,20,14,.3)';c.lineWidth=wd;c.beginPath();c.moveTo(x,0);
-   for(let y=0;y<=h;y+=8)c.lineTo(x+Math.sin(y*.03+i*.7)*10,y);c.stroke()}
-  const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,220,180,0)');g.addColorStop(.2,'rgba(255,220,180,.22)');g.addColorStop(.32,'rgba(255,220,180,0)');g.addColorStop(.6,'rgba(255,220,180,.1)');g.addColorStop(.7,'rgba(255,220,180,0)');c.fillStyle=g;c.fillRect(0,0,w,h)},256,256);
+  for(let i=0;i<90;i++){const xx=Math.random()*w,wd=3+Math.random()*7;c.strokeStyle=Math.random()<.55?'rgba(120,72,48,.35)':'rgba(40,20,14,.3)';c.lineWidth=wd;c.beginPath();c.moveTo(xx,0);
+   for(let y=0;y<=h;y+=8)c.lineTo(xx+Math.sin(y*.03+i*.7)*10,y);c.stroke()}
+  const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,220,180,0)');gr.addColorStop(.2,'rgba(255,220,180,.22)');gr.addColorStop(.32,'rgba(255,220,180,0)');gr.addColorStop(.6,'rgba(255,220,180,.1)');gr.addColorStop(.7,'rgba(255,220,180,0)');c.fillStyle=gr;c.fillRect(0,0,w,h)},256,256);
  if(strands&&strands.wrapS!==undefined){strands.wrapS=strands.wrapT=T.RepeatWrapping;strands.repeat?.set(2,1)}
  const hairM=new T.MeshStandardMaterial({color:'#ffffff',map:strands,roughness:.5,side:T.DoubleSide});
- const crown=add(head,new T.SphereGeometry(.275,32,22),hairM,0,.045,.03);crown.scale.set(1,1.04,1.06);
- // Curtain: an open cylinder around the back, wider at the shoulders, softly waved,
- // longer in the middle (a U-shaped hem) and curling inward at the tips.
- const top=2.42,bot=1.6,H=top-bot,cur=new T.CylinderGeometry(.27,.37,H,48,20,true,-1.95,3.9),pos=cur.attributes.position,v=new T.Vector3();
+ const crown=add(head,new T.SphereGeometry(.228,32,22),hairM,0,.035,.028);crown.scale.set(1,1.04,1.05);
+ const top=2.27,bot=1.5,H=top-bot,cur=new T.CylinderGeometry(.225,.32,H,48,20,true,-1.95,3.9),pos=cur.attributes.position,v=new T.Vector3();
  for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i);const t=(H/2-v.y)/H,th=Math.atan2(v.x,v.z);
-  let r=Math.hypot(v.x,v.z)+Math.sin(t*8.5+th*1.5)*.028*t+Math.sin(th*9)*.006;
-  if(t>.82)r-=(t-.82)/.18*.06;// tips turn in
-  const drop=t*t*.16*Math.cos(th*.8);pos.setXYZ(i,Math.sin(th)*r,v.y-drop,Math.cos(th)*r)}
- cur.computeVertexNormals();add(s,cur,hairM,0,(top+bot)/2,0);
- // A cherry bow clipped at the back, Datrio colours.
- const bowM=mat('#8E1825',.45),bow=grp(head,0,.14,.29);
- for(const sx of [-1,1]){const w=add(bow,new T.SphereGeometry(.075,16,12),bowM,sx*.075,0,0);w.scale.set(1.25,.8,.45);w.rotation.z=sx*.25}
- add(bow,new T.SphereGeometry(.035,12,10),bowM,0,0,.01);
- // Arms reach forward to the keyboard.
- for(const sx of [-1,1]){limb([sx*.38,1.93,0],[sx*.46,1.56,-.32],.085,blouse);limb([sx*.46,1.56,-.32],[sx*.2,1.44,-.74],.075,blouse);add(s,new T.SphereGeometry(.065,14,10),skin,sx*.18,1.43,-.8)}
+  let r=Math.hypot(v.x,v.z)+Math.sin(t*8.5+th*1.5)*.024*t+Math.sin(th*9)*.005;
+  if(t>.82)r-=(t-.82)/.18*.05;
+  const drop=t*t*.14*Math.cos(th*.8);pos.setXYZ(i,Math.sin(th)*r,v.y-drop,Math.cos(th)*r)}
+ cur.computeVertexNormals();const curtain=add(s,cur,hairM,0,(top+bot)/2,.03);curtain.scale.z=.82;
+ const bowM=mat('#8E1825',.45),bow=grp(head,0,.1,.235);
+ for(const sx of [-1,1]){const w=add(bow,new T.SphereGeometry(.062,16,12),bowM,sx*.062,0,0);w.scale.set(1.25,.8,.45);w.rotation.z=sx*.25}
+ add(bow,new T.SphereGeometry(.03,12,10),bowM,0,0,.01);
  s.userData.head=head;return s}

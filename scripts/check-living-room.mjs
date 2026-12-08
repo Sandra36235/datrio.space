@@ -33,7 +33,14 @@ console.log('Animation and navigation checks passed.');
 const studio=makeStudio();studio.updateWorldMatrix(true,true);
 assert(studio.getObjectByName('os-screen'),'Studio needs the clickable OS screen');
 const me=studio.getObjectByName('sandra-back');assert(me,'Sandra must sit at the desk');
-{const b=new T.Box3().setFromObject(me);assert(b.min.y>=-.01&&b.max.y>2,'Sandra sits on the chair, head above the desk ('+b.min.y.toFixed(2)+'..'+b.max.y.toFixed(2)+')');}
+{const b=new T.Box3().setFromObject(me);assert(b.min.y>=-.01&&b.max.y>2,'Sandra sits on the chair, head above the desk ('+b.min.y.toFixed(2)+'..'+b.max.y.toFixed(2)+')');
+ // A whole person: two legs whose feet rest on the floor, two arms with hands near the keyboard.
+ for(const part of ['sandra-leg-l','sandra-leg-r','sandra-arm-l','sandra-arm-r'])assert(me.getObjectByName(part),'Sandra needs '+part);
+ for(const side of ['l','r']){const f=new T.Box3().setFromObject(me.getObjectByName('sandra-leg-'+side));assert(f.min.y>=-.01&&f.min.y<.06,'Foot '+side+' rests on the floor ('+f.min.y.toFixed(2)+')')}
+ // Knees fit under the desk top (underside at y 1.22).
+ for(const side of ['l','r']){const th=me.getObjectByName('sandra-thigh-'+side);const k=new T.Box3().setFromObject(th);assert(k.max.y<1.2,'Thigh '+side+' clears the desk ('+k.max.y.toFixed(2)+')')}
+ const kb=studio.getObjectByName('study-keyboard');assert(kb,'Keyboard named');const kp=new T.Vector3();kb.getWorldPosition(kp);
+ for(const side of ['l','r']){const h=new T.Vector3();me.getObjectByName('sandra-hand-'+side).getWorldPosition(h);assert(h.distanceTo(kp)<.6,'Hand '+side+' rests near the keyboard ('+h.distanceTo(kp).toFixed(2)+')')}}
 let lego=0;studio.traverse(o=>{if(/^lego-/.test(o.name))lego++});assert.equal(lego,0,'No Lego left in the studio');
 console.log('Studio: Sandra at the desk, OS screen ready');
 const {activities,createActivities}=await import('../activities.js?v=activities-6');

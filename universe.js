@@ -3,7 +3,7 @@ import * as T from './vendor/three.module.js';
 import {mountLogo,LOGO_MS} from './brand/logo-anim.js?v=3';
 import {startTour} from './tour.js?v=pastel-23';
 import {startMobile} from './mobile.js?v=4';
-import {makeSalon,makeStudio,applySalonArt} from './rooms.js?v=pastel-27';
+import {makeSalon,makeStudio,applySalonArt} from './rooms.js?v=pastel-28';
 import {animateRoom} from './room-life.js?v=pastel-23';
 import {openOS,isOSOpen} from './datrio-os.js?v=10';
 let stageVisible=true,lastShadow=0;
