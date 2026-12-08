@@ -29,6 +29,7 @@ function openTitle(i){
  $('fm-box-text').textContent=text;$('fm-box-count').textContent=`${cur+1} / ${TITLES.length}`;
  if(!box.open)box.showModal();
 }
+document.querySelector('.fm-fan')?.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openTitle(+b.dataset.open)});
 wall.addEventListener('click',e=>{const b=e.target.closest('.fm-frame');if(b)openTitle(+b.dataset.i)});
 box.querySelector('.fm-box-close').addEventListener('click',()=>box.close());
 box.querySelector('.fm-box-prev').addEventListener('click',()=>openTitle(cur-1));
@@ -37,21 +38,6 @@ box.addEventListener('click',e=>{if(e.target===box)box.close()});
 box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')openTitle(cur+1);if(e.key==='ArrowLeft')openTitle(cur-1)});
 box.addEventListener('close',()=>{const b=wall.querySelector(`[data-i="${cur}"]`);b&&b.focus({preventScroll:true})});
 
-// ---------- route ----------
-const ROUTE=[
- ['2015','learn','Bachiller en Humanidades','U.E. Nuestra Señora de Urcupiña'],
- ['2016','learn','Empiezo Ingeniería Industrial y de Sistemas','UPB · hasta 2020'],
- ['2021','work','Primer gran salto: Bata Group','Business Analyst, BI y Pricing'],
- ['2021','learn','Diplomado en Big Data y Analítica de Datos','UPB · La Paz'],
- ['2022','learn','Licenciada y con Título Profesional','Junio y noviembre de 2022'],
- ['2022','learn','Empiezo el MBA','Management Analytics · UPB'],
- ['2024','teach','Docente de Data Science e IA','UPB y Bolsa Boliviana de Valores'],
- ['2024','work','Business Intelligence Leader','Sanat Pharma'],
- ['2024','learn','Dos diplomados más','Sistemas de Información Gerencial y Business Analytics'],
- ['2025','learn','Magíster: MBA titulada','Mayo de 2025'],
- ['Hoy','now','Datrio','Mi universo para compartir lo que aprendo']
-];
-$('fm-route').innerHTML=ROUTE.map(([y,k,h,p])=>`<li class="${k}"><span class="fm-year">${esc(y)}</span><span class="fm-dot" aria-hidden="true"></span><b>${esc(h)}</b><small>${esc(p)}</small></li>`).join('');
 
 // ---------- jobs ----------
 const JOBS=[

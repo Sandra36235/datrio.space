@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap">
 <link rel="stylesheet" href="datrio-pages.css?v=13">
 <link rel="stylesheet" href="datrio-max.css?v=2">
-<link rel="stylesheet" href="formacion.css?v=1">
+<link rel="stylesheet" href="formacion.css?v=2">
 <link rel="icon" href="brand/datrio_avatar.svg?v=2">
 </head>
 <body class="fm">
@@ -21,22 +21,22 @@
   <div>
    <div class="eyebrow">03 / Lo que me forma</div>
    <h1 id="hero-title">Mi camino de <em>formación.</em></h1>
-   <p>Soy Sandra Abasto, ingeniera industrial y de sistemas. Hoy lidero Business Intelligence en Sanat Pharma y enseño Data Science e IA en la UPB. Aquí están mis títulos, el camino que me trajo hasta aquí y lo que sé hacer con los datos.</p>
+   <p>Soy Sandra Abasto, ingeniera industrial y de sistemas. Hoy lidero Business Intelligence en Sanat Pharma y enseño Data Science e IA en la UPB. Aquí están mis títulos, mi experiencia y lo que sé hacer con los datos.</p>
    <div class="fm-hero-actions">
     <a class="fm-sticker" href="docs/CV-Sandra-Abasto.pdf" download>Descargar mi CV <span aria-hidden="true">↓</span></a>
     <a class="fm-sticker alt" href="#titulos">Ver mis títulos <span aria-hidden="true">✦</span></a>
    </div>
-   <ul class="fm-stats" aria-label="En pocas palabras">
-    <li><b>6</b> títulos y diplomas</li>
-    <li><b>5+</b> años en datos</li>
-    <li><b>+17%</b> de crecimiento en ventas</li>
-   </ul>
   </div>
-  <div class="hero-art"><img src="art/card-estudio.webp" alt="Mi estudio en 3D, con los diplomas en la pared" width="640" height="427"></div>
+  <div class="fm-fan" aria-label="Algunos de mis títulos">
+   <button type="button" data-open="3" aria-label="Ver diplomado en Big Data"><img src="art/titulos/big-data-sm.webp" alt="" width="640" height="494"></button>
+   <button type="button" data-open="0" aria-label="Ver Licenciatura en Ingeniería"><img src="art/titulos/licenciatura-sm.webp" alt="" width="640" height="526"></button>
+   <button type="button" data-open="2" aria-label="Ver MBA"><img src="art/titulos/mba-sm.webp" alt="" width="640" height="507"></button>
+   <span class="fm-fan-tag">Toca uno ✦</span>
+  </div>
  </section>
 
  <nav class="fm-jump" aria-label="En esta página">
-  <a href="#titulos">Títulos</a><a href="#ruta">Mi ruta</a><a href="#experiencia">Experiencia</a><a href="#skills">Skills</a><a href="#proyectos">Proyectos</a>
+  <a href="#titulos">Títulos</a><a href="#experiencia">Experiencia</a><a href="#skills">Skills</a><a href="#proyectos">Proyectos</a>
  </nav>
 
  <!-- 1 · Muro de títulos -->
@@ -46,16 +46,6 @@
    <p>Cada cuadro es un capítulo. Toca uno para verlo de cerca. Tapé firmas, códigos y números de registro.</p>
   </div>
   <div class="fm-wall" id="fm-wall"></div>
- </section>
-
- <!-- 2 · La ruta -->
- <section class="block" id="ruta" aria-labelledby="ruta-title">
-  <div class="section-head">
-   <div><div class="eyebrow">Estudiar y trabajar, a la vez</div><h2 id="ruta-title">Mi ruta, <em>estación por estación</em></h2></div>
-   <p>Dos líneas que se cruzan todo el tiempo: lo que aprendo y lo que hago con eso.</p>
-  </div>
-  <div class="fm-legend" aria-hidden="true"><span class="learn">Aprender</span><span class="work">Trabajar</span><span class="teach">Enseñar</span><span class="hint">Desliza la ruta →</span></div>
-  <ol class="fm-route" id="fm-route"></ol>
  </section>
 
  <!-- 3 · Experiencia -->
@@ -115,7 +105,7 @@
 </dialog>
 
 <footer class="page-foot"><span>Hecho de curiosidad, café y conexiones.</span><span>datrio / un universo en construcción</span></footer>
-<script src="formacion.js?v=1"></script>
+<script src="formacion.js?v=2"></script>
 <script type="module" src="brand/logo-anim.js?v=3"></script>
 </body>
 </html>
