@@ -71,12 +71,12 @@ export const NOTES=[
   {text:'La felicidad de tu vida depende de la calidad de tus pensamientos.',author:'Marco Aurelio'},
   {text:'Mientras aplazamos, la vida pasa.',author:'Séneca'},
   {text:'Primero dite qué quieres ser; luego haz lo que tengas que hacer.',author:'Epicteto'}]},
- {kind:'text',color:'#C8D9EC',rot:2,text:'Y la bisagra más pequeña de mi mano desdeña toda maquinaria.',author:'Walt Whitman, Canto a mí mismo'},
+ {kind:'text',color:'#C8D9EC',rot:2,text:'Y la articulación más pequeña de mi mano avergüenza a las máquinas.',author:'Walt Whitman, Canto a mí mismo'},
  {kind:'coffee',color:'#e8b9b5',rot:-1.5,text:'¿Vamos por un café?',sub:'Yo invito el matcha. Tú pones la pregunta.',href:'rincon.html?zona=coffee&desde=estudio',cta:'¡Vamos!'},
- {kind:'text',color:'#FFF8EE',rot:3,text:'Recordatorio: sacar a Puyol a las 6. No negociable.'}];
+ {kind:'text',color:'#FFF8EE',rot:3,text:'Si un tablero necesita manual, no es un buen tablero.'}];
 export const TRASH=[
  {name:'grafico_de_torta_3D_final_FINAL.xlsx',why:'Diecisiete porciones y ninguna se entendía.'},
  {name:'reporte_con_47_colores.pbix',why:'Ahora uso paletas. De nada.'},
  {name:'excel_con_celdas_combinadas.xlsx',why:'Las celdas combinadas son el enemigo.'},
  {name:'eje_que_no_empieza_en_cero.png',why:'Exageraba un 2 % como si fuera un 200 %.'}];
-export const PUYOL_MOODS=['Puyol.exe está durmiendo. No molestar.','Puyol.exe pide galleta. Error 404: galleta no encontrada.','Puyol.exe está vigilando tus KPIs.','Puyol.exe se actualizó: ahora más esponjoso.'];
+export const PUYOL_MOODS=['Mi compañero de cuatro patas. Siempre en mi escritorio.','Experto en siestas largas y en acompañarme a trabajar.','Cada idea de este escritorio tuvo a Puyol cerca.','Gracias por tanto, Puyol. ♥'];

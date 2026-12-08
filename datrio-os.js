@@ -1,6 +1,7 @@
 // Datrio OS: the desktop on Sandra's monitor, opened full screen in HTML.
 // Icons, notes and windows can be dragged; windows minimise to the taskbar.
-import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,WALLPAPER,START_MENU,NOTES,TRASH,PUYOL_MOODS} from './datrio-os-data.js?v=3';
+import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,WALLPAPER,START_MENU,NOTES,TRASH,PUYOL_MOODS} from './datrio-os-data.js?v=4';
+import {ICONS} from './datrio-os-icons.js?v=3';
 
 let quoteTimer=0,fromRect=null,closing=false,root=null,onCloseCb=null,lastFocus=null,clockTimer=0,toastTimer=0,prevOverflow='',z=10,cascade=0,mood=0;
 const wins=new Map();// key -> {el,tab,title}
@@ -20,14 +21,14 @@ export function isOSOpen(){return !!root}
 
 export function openOS({onClose,from}={}){
  if(root)return;closing=false;fromRect=from&&!reducedMotion()?from:null;onCloseCb=onClose||null;lastFocus=document.activeElement;
- const icons=[...FOLDERS.map((f,i)=>({id:'f'+i,html:`${folderIcon(f.color)}<span>${esc(f.name)}</span>`,folder:i,tip:f.hint})),
-  ...DESKTOP_EXTRAS.map((x,i)=>({id:'x'+i,html:`${fileIcon('pdf')}<span>${esc(x.name)}</span>`,href:x.href,download:x.download,tip:'Mi CV, para descargar'})),
-  {id:'trash',html:`<span class="os-trash-ico" aria-hidden="true"><i></i><b></b></span><span>Papelera</span>`,trash:true,tip:'Cosas que no volverán'}];
+ const icons=[...FOLDERS.map((f,i)=>({id:'f'+i,html:`<span class="os-art">${ICONS[f.name]}</span><span>${esc(f.name)}</span>`,folder:i,tip:f.hint})),
+  ...DESKTOP_EXTRAS.map((x,i)=>({id:'x'+i,html:`<span class="os-art">${ICONS.cv}</span><span>${esc(x.name)}</span>`,href:x.href,download:x.download,tip:'Mi CV, para descargar'})),
+  {id:'trash',html:`<span class="os-art">${ICONS.trash}</span><span>Papelera</span>`,trash:true,tip:'Cosas que no volverán'}];
  root=el(`<div class="datrio-os" role="dialog" aria-modal="true" aria-label="Datrio OS, la compu de Sandra" style="--wall:url('${WALLPAPER}')">
   <main class="os-desk">
    <div class="os-icons">${icons.map(ic=>ic.href?`<a class="os-icon" data-id="${ic.id}" href="${ic.href}" ${ic.download?'download':''} title="${esc(ic.tip)}">${ic.html}</a>`:`<button type="button" class="os-icon" data-id="${ic.id}" ${ic.trash?'data-trash':`data-folder="${ic.folder}"`} title="${esc(ic.tip)}">${ic.html}</button>`).join('')}</div>
    ${NOTES.map(noteHTML).join('')}
-   <button type="button" class="os-puyol" title="Tócalo"><img src="art/puyol/puyol-3.webp" alt=""><span><b>Puyol.exe</b><small>${esc(PUYOL_MOODS[0])}</small></span></button>
+   <button type="button" class="os-puyol" title="Tócalo"><img src="art/puyol/puyol-3.webp" alt=""><span><b>Puyol ♥</b><small>${esc(PUYOL_MOODS[0])}</small></span></button>
    <div class="os-toast" role="status">${phone()?'¡Hola! Bienvenid@ a mi compu. Toca lo que quieras: <em>no se rompe nada</em> (creo).':'¡Hola! Bienvenid@ a mi compu. Arrastra lo que quieras: <em>no se rompe nada</em> (creo).'}</div>
    <div class="os-layer"></div>
   </main>

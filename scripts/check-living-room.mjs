@@ -108,3 +108,11 @@ console.log('All four interactive stations are reachable and restore their props
  assert(NOTES.some(n=>/Whitman/.test(n.author||'')),'Whitman note');
  const c=NOTES.find(n=>n.kind==='coffee');assert(c&&c.href,'Coffee note with a link');assert(fs.existsSync(new URL('../'+c.href.split(/[?#]/)[0],import.meta.url)),'Coffee link target missing');
  console.log('Living notes:',q.quotes.length,'quotes, coffee ->',c.href);}
+
+// Sandra's corrections: the exact Whitman line, Puyol remembered with love (no walks, no "he wants a cookie"),
+// and hand-drawn icons for every folder, the CV and the trash bin.
+{const os=await import('../datrio-os-data.js');const {ICONS}=await import('../datrio-os-icons.js');
+ const w=os.NOTES.find(n=>/Whitman/.test(n.author||''));assert.equal(w.text,'Y la articulación más pequeña de mi mano avergüenza a las máquinas.');
+ const all=JSON.stringify([os.NOTES,os.PUYOL_MOODS]);assert(!/sacar a Puyol|galleta|durmiendo|vigilando/i.test(all),'Puyol passed away: no walks or present-tense jokes');
+ for(const k of [...os.FOLDERS.map(f=>f.name),'cv','trash'])assert(/^<svg[\s\S]*<\/svg>$/.test(ICONS[k]||''),'Icon missing for '+k);
+ console.log('Icons:',Object.keys(ICONS).length,'· Whitman and Puyol fixed');}

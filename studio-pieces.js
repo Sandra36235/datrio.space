@@ -205,12 +205,22 @@ function osTexture(){return canvas((c,w,h)=>{
  g=c.createLinearGradient(0,280,0,h);g.addColorStop(0,'#86cc4e');g.addColorStop(1,'#2f7d22');c.fillStyle=g;
  c.beginPath();c.moveTo(0,400);c.bezierCurveTo(200,280,450,270,640,340);c.bezierCurveTo(800,400,920,420,w,380);c.lineTo(w,h);c.lineTo(0,h);c.fill();
  c.globalAlpha=.3;c.fillStyle='#fff';c.font='italic 700 96px Georgia';c.textAlign='right';c.fillText('datrio',w-40,150);c.globalAlpha=1;
- const cols=['#C8D9EC','#FFEDAD','#e8b9b5','#C8D9EC','#FFEDAD','#e8b9b5'];
- ['Tableros','Proyectos','Ideas ML','Fotos','Cursos','Libros'].forEach((name,i)=>{const x=34+Math.floor(i/4)*120,y=20+(i%4)*118;
-  c.lineWidth=4;c.strokeStyle='#3D2722';c.fillStyle=cols[i];rr(x+10,y,34,16,5);c.fill();c.stroke();
-  c.fillStyle='#3D2722';rr(x+16,y+16,84,58,8);c.fill();c.fillStyle=cols[i];rr(x+10,y+10,84,58,8);c.fill();c.stroke();
-  c.font='700 17px Segoe UI, Arial';const tw=(c.measureText?.(name)?.width||name.length*9)+20;c.fillStyle='#FFEDAD';rr(x+52-tw/2,y+76,tw,26,13);c.fill();c.lineWidth=3;c.stroke();
-  c.fillStyle='#3D2722';c.textAlign='center';c.fillText(name,x+52,y+95)});
+ // Same hand-drawn icons as Datrio OS, simplified: dashboard, rocket, crystal ball, polaroids, cap, books, CV, bin.
+ const lab=['#FFEDAD','#C8D9EC','#e8b9b5'];
+ const draw={
+  Tableros(x,y){c.fillStyle='#FFF8EE';rr(x+16,y+6,72,58,9);c.fill();c.stroke();c.fillStyle='#8E1825';c.fillRect(x+18,y+8,68,12);[['#C8D9EC',16],['#FFEDAD',26],['#8E1825',36]].forEach(([col,hh],k)=>{c.fillStyle=col;c.fillRect(x+28+k*18,y+56-hh,12,hh);c.strokeRect(x+28+k*18,y+56-hh,12,hh)})},
+  Proyectos(x,y){c.save();c.translate(x+52,y+36);c.rotate(.6);c.fillStyle='#FFEDAD';c.beginPath();c.moveTo(-8,26);c.lineTo(0,40);c.lineTo(8,26);c.fill();c.stroke();c.fillStyle='#FFF8EE';c.beginPath();c.ellipse(0,0,13,30,0,0,7);c.fill();c.stroke();c.fillStyle='#8E1825';c.beginPath();c.ellipse(0,-20,9,10,0,Math.PI,0);c.fill();c.fillStyle='#C8D9EC';c.beginPath();c.arc(0,2,6,0,7);c.fill();c.stroke();c.restore()},
+  'Ideas ML'(x,y){c.fillStyle='#8E1825';c.beginPath();c.moveTo(x+32,y+56);c.lineTo(x+72,y+56);c.lineTo(x+78,y+70);c.lineTo(x+26,y+70);c.closePath();c.fill();c.stroke();c.fillStyle='#C8D9EC';c.beginPath();c.arc(x+52,y+32,25,0,7);c.fill();c.stroke();c.fillStyle='#FFEDAD';c.beginPath();c.arc(x+58,y+34,6,0,7);c.fill()},
+  Fotos(x,y){c.save();c.translate(x+44,y+36);c.rotate(-.18);c.fillStyle='#e8b9b5';c.fillRect(-24,-26,44,52);c.strokeRect(-24,-26,44,52);c.restore();c.save();c.translate(x+60,y+36);c.rotate(.14);c.fillStyle='#FFF8EE';c.fillRect(-24,-28,48,58);c.strokeRect(-24,-28,48,58);c.fillStyle='#C8D9EC';c.fillRect(-18,-22,36,30);c.fillStyle='#6dbb45';c.fillRect(-18,0,36,8);c.restore()},
+  Cursos(x,y){c.fillStyle='#6e1020';rr(x+30,y+34,44,22,10);c.fill();c.stroke();c.fillStyle='#8E1825';c.beginPath();c.moveTo(x+52,y+8);c.lineTo(x+92,y+28);c.lineTo(x+52,y+46);c.lineTo(x+12,y+28);c.closePath();c.fill();c.stroke();c.fillStyle='#FFEDAD';c.fillRect(x+76,y+32,6,26)},
+  Libros(x,y){[['#FFEDAD',8],['#C8D9EC',26],['#8E1825',44]].forEach(([col,yy],k)=>{c.fillStyle=col;rr(x+14+(k===0?6:0),y+yy+6,70,17,4);c.fill();c.stroke()})},
+  cv(x,y){c.fillStyle='#FFF8EE';c.beginPath();c.moveTo(x+28,y+4);c.lineTo(x+66,y+4);c.lineTo(x+80,y+18);c.lineTo(x+80,y+70);c.lineTo(x+28,y+70);c.closePath();c.fill();c.stroke();c.fillStyle='#8E1825';c.font='800 18px Segoe UI, Arial';c.textAlign='left';c.fillText('CV',x+36,y+32);c.fillStyle='#FFEDAD';c.beginPath();c.arc(x+76,y+62,10,0,7);c.fill();c.stroke()},
+  trash(x,y){c.fillStyle='#C8D9EC';c.beginPath();c.moveTo(x+28,y+26);c.lineTo(x+78,y+26);c.lineTo(x+72,y+70);c.lineTo(x+34,y+70);c.closePath();c.fill();c.stroke();c.fillStyle='#8E1825';c.beginPath();c.ellipse(x+40,y+16,18,8,-.3,0,7);c.fill();c.stroke();c.fillStyle='#FFEDAD';c.beginPath();c.ellipse(x+40,y+13,18,8,-.3,0,7);c.fill();c.stroke()}};
+ [...['Tableros','Proyectos','Ideas ML','Fotos','Cursos','Libros'],'cv','trash'].forEach((name,i)=>{const x=34+Math.floor(i/4)*124,y=16+(i%4)*120;
+  c.lineWidth=4;c.strokeStyle='#3D2722';draw[name](x,y);
+  const label=name==='cv'?'Mi CV.pdf':name==='trash'?'Papelera':name;
+  c.font='700 17px Segoe UI, Arial';const tw=(c.measureText?.(label)?.width||label.length*9)+20;c.fillStyle=lab[i%3];rr(x+52-tw/2,y+80,tw,26,13);c.fill();c.lineWidth=3;c.stroke();
+  c.fillStyle='#3D2722';c.textAlign='center';c.fillText(label,x+52,y+99)});
  [[w-260,40,'#FFEDAD',-.05],[w-450,90,'#C8D9EC',.04],[w-270,230,'#e8b9b5',-.03]].forEach(([x,y,col,r])=>{c.save();c.translate(x,y);c.rotate(r);
   c.fillStyle='#3D2722';c.fillRect(7,7,180,120);c.fillStyle=col;c.fillRect(0,0,180,120);c.lineWidth=4;c.strokeRect(0,0,180,120);
   c.fillStyle='rgba(61,39,34,.55)';for(let k=0;k<4;k++)c.fillRect(18,26+k*22,k===3?90:144,8);c.restore()});
