@@ -30,22 +30,12 @@ for(const room of [makeSalon(),makeStudio()]){
  console.log(room.name||'studio', 'builds successfully');
 }
 console.log('Animation and navigation checks passed.');
-const {LEGO_KEYS}=await import('../studio-lego.js?v=3');
-assert.deepEqual(LEGO_KEYS,['dashboards','routes','pricing','etl','robot','forecast','teaching','trackmiau','eusebios','idea']);
 const studio=makeStudio();studio.updateWorldMatrix(true,true);
-for(const key of [...LEGO_KEYS,'sandra']){const g=studio.getObjectByName('lego-'+key);assert(g,key+': build missing');
- assert.equal(g.userData.legoKey,key,key+': legoKey');
- if(key!=='sandra')assert(Array.isArray(g.userData.anchor)&&g.userData.anchor.every(Number.isFinite),key+': anchor');
- const b=new T.Box3().setFromObject(g);if(key==='sandra'){assert(b.max.y>1.5,'Sandra must rise above the table');continue}assert(Number.isFinite(b.min.y)&&b.min.y>-.01,key+': below the table ('+b.min.y+')');}
-let meshes=0;studio.traverse(o=>{if(o.isMesh)meshes++});assert(meshes<=450,'too many meshes: '+meshes);
-studio.userData.setHover('robot');assert(animateRoom(studio,.1,false));studio.userData.setHover(null);
-console.log('Lego studio:',LEGO_KEYS.length,'builds,',meshes,'meshes');
-const {LEGO_INFO}=await import('../studio-lego-data.js?v=1');
-for(const key of [...LEGO_KEYS,'sandra']){const d=LEGO_INFO[key];assert(d,key+': no card');
- for(const f of ['name','title','text'])assert(typeof d[f]==='string'&&d[f].length>3,key+': '+f);
- assert(Array.isArray(d.chips)&&d.chips.length>0,key+': chips');assert(d.link&&/^(mailto:|[a-z-]+.html)/.test(d.link.href)&&d.link.label,key+': link');}
-assert.equal(LEGO_INFO.dashboards.link.href,'estudio-powerbi.html');assert.equal(LEGO_INFO.teaching.link.href,'biblioteca.html');assert(LEGO_INFO.routes.text.includes('17'));assert(LEGO_INFO.pricing.text.includes('11'));
-console.log('Lego cards: complete');
+assert(studio.getObjectByName('os-screen'),'Studio needs the clickable OS screen');
+const me=studio.getObjectByName('sandra-back');assert(me,'Sandra must sit at the desk');
+{const b=new T.Box3().setFromObject(me);assert(b.min.y>=-.01&&b.max.y>2,'Sandra sits on the chair, head above the desk ('+b.min.y.toFixed(2)+'..'+b.max.y.toFixed(2)+')');}
+let lego=0;studio.traverse(o=>{if(/^lego-/.test(o.name))lego++});assert.equal(lego,0,'No Lego left in the studio');
+console.log('Studio: Sandra at the desk, OS screen ready');
 const {activities,createActivities}=await import('../activities.js?v=activities-6');
 const room=makeSalon(),player=new T.Group(),pu= createPoodle3D();room.add(player);player.add(pu);player.position.set(2.6,.04,2);
 const scenes=createActivities(room,player,pu);

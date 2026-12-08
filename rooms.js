@@ -1,9 +1,8 @@
 import * as T from './vendor/three.module.js';
-import {makeLegoStudio} from './studio-lego.js?v=3';
 import {createPoodle3D} from './poodle3d.js?v=pastel-21';
 import {botanical,pillow,addRoomLife} from './room-life.js?v=pastel-22';
 import {coffeeBar,teachingCorner,musicCorner} from './salon-corners.js?v=pastel-21';
-import {studioRug,studioDesk,studioChair,studioWhiteboard,diplomaWall,corkboard,rollingCart,studyBed,studyCorner,titleTexture} from './studio-pieces.js?v=pastel-21';
+import {studioRug,studioDesk,studioChair,studioWhiteboard,diplomaWall,corkboard,rollingCart,studyBed,studyCorner,titleTexture,sandraBack} from './studio-pieces.js?v=pastel-22';
 import {mergeStatic,contactShadows,coffeeExtras,libraryCollectibles,gamerSetup,fluffySofa,fluffyChair,pumpkinPouf,puyolBed,fiddleLeaf,birdOfParadise,succulentBowl,libraryScallops,bubblePedestal,mushroomTable,wavyMirror} from './salon-extras.js?v=pastel-21';
 const materialCache=new Map();
 export function mat(color){if(!materialCache.has(color))materialCache.set(color,new T.MeshStandardMaterial({color,roughness:.78}));return materialCache.get(color)}
@@ -164,8 +163,12 @@ export function makeSalon(){
 function whiteboardTexture(){return texture((ctx,w,h)=>{ctx.fillStyle='#fcfdfb';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#467eb8';ctx.lineWidth=4;for(let i=0;i<6;i++){let x=30+(i%3)*155,y=40+Math.floor(i/3)*160;ctx.strokeRect(x,y,100,55);ctx.beginPath();ctx.moveTo(x+105,y+27);ctx.lineTo(x+145,y+27);ctx.lineTo(x+137,y+20);ctx.stroke()}for(let i=0;i<3;i++){ctx.strokeStyle=['#4b7bc7','#e4ae40','#ed9454'][i];ctx.beginPath();ctx.arc(150+i*60,390,70,0,7);ctx.stroke()}for(let i=0;i<5;i++){ctx.fillStyle=['#f7c86f','#8ac9e8','#f5a6a2'][i%3];ctx.fillRect(380+(i%2)*50,260+i*40,40,35)}})}
 function monitor(g,x,y,z){box(g,1.8,1.1,.1,C.dark,x,y,z,.04);const tx=texture((ctx,w,h)=>{ctx.fillStyle='#f7faff';ctx.fillRect(0,0,w,h);ctx.fillStyle='#3158cb';ctx.fillRect(0,0,w,35);ctx.fillStyle='#dbe4f4';ctx.fillRect(0,35,65,h);for(let i=0;i<5;i++){ctx.fillStyle=i%2?'#ee9c45':'#4274d6';ctx.fillRect(95+i*65,270-i*28,38,80+i*28)}ctx.strokeStyle='#3e74c7';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(90,440);ctx.lineTo(170,390);ctx.lineTo(230,405);ctx.lineTo(310,345);ctx.lineTo(450,330);ctx.stroke()});imagePlane(g,1.65,.96,tx,x,y,z+.06);box(g,.08,.35,.08,'#8e9baa',x,y-.7,z);box(g,.65,.04,.4,'#c5ced7',x,y-.88,z+.08)}
 function diploma(i){return texture((ctx,w,h)=>{ctx.fillStyle='#fffaf1';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#b3986d';ctx.lineWidth=3;ctx.strokeRect(20,20,w-40,h-40);ctx.fillStyle='#777a80';ctx.fillRect(160,100,190,12);for(let j=0;j<5;j++)ctx.fillRect(90+(j%2)*25,180+j*28,330-(j%2)*50,4);ctx.fillStyle='#c9a24b';ctx.beginPath();ctx.arc(256,385,30,0,7);ctx.fill()})}
-// The study is now a close-up worktable of brick-built ideas (studio-lego.js).
-export function makeStudio(){return makeLegoStudio()}
+// The study: Sandra at her desk, seen from behind; the monitor opens Datrio OS.
+export function makeStudio(){const g=shell();g.name='estudio';windowPanel(g,-5.03,1.7,2.7);wallAwning(g,-5.04,.2,3.2,3.98,.32);studioRug(g);shelves(g,-3.3,-3.75,2.1);diplomaWall(g);studioWhiteboard(g);studioDesk(g);studioChair(g,1.3,1.35,Math.PI);corkboard(g);rollingCart(g);studyBed(g);studyCorner(g);
+ const me=sandraBack(g,1.3,1.35);
+ const studyDog=createPoodle3D();studyDog.position.set(2.5,0,2.3);studyDog.rotation.y=-.6;g.add(studyDog);
+ fiddleLeaf(g,4.45,-3.35,1.15);birdOfParadise(g,-4.45,3.45,1.1);addRoomLife(g,true);
+ g.userData.tick=t=>{me.userData.head.rotation.y=Math.sin(t*.35)*.12;me.userData.head.rotation.x=Math.sin(t*.5)*.03};return g}
 export function addAvatar(g,texture,work=false){const m=new T.SpriteMaterial({map:texture,transparent:true,depthWrite:false});const s=new T.Sprite(m);s.scale.set(work?2.05:2.22,work?2.05:2.22,1);s.position.set(work?-.3:1.3,work?1.65:1.72,work?-1.42:-.45);g.add(s);return s}
 
 // Layered, tactile furniture details. Keep the central walking lanes open.

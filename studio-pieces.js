@@ -86,13 +86,10 @@ export function studioDesk(g){
  for(let k=0;k<9;k++)cyl(drawer,.026,.026,.98,P.butterDeep,-.38+k*.095,.62,.71,8);
  for(const y of [.95,.62,.29])box(drawer,.18,.035,.04,brass,0,y,.73);
  // Wide monitor with a datrio dashboard, on a slim brass arm.
- const mon=grp(d,1.3,0,-.45);box(mon,1.75,1.0,.07,P.ink,0,2.1,0);
- const scr=add(mon,new T.PlaneGeometry(1.63,.9),new T.MeshBasicMaterial({map:dashboardTexture()}),0,2.1,.04);scr.castShadow=false;
- cyl(mon,.025,.025,.6,brass,0,1.58,-.06,10);box(mon,.42,.03,.28,brass,0,1.37,-.02);
- // Laptop, keyboard, mouse.
- const lap=grp(d,-.25,1.36,.35,.12);box(lap,.86,.025,.58,'#c9ccd2',0,0,0);
- const lid=box(lap,.86,.56,.02,'#c9ccd2',0,.27,-.29);lid.rotation.x=-.25;
- const ls=add(lap,new T.PlaneGeometry(.78,.48),new T.MeshBasicMaterial({map:canvas((c,w,h)=>{c.fillStyle='#f6efe2';c.fillRect(0,0,w,h);c.fillStyle='#7a1f36';c.fillRect(0,0,w,40);for(let k=0;k<6;k++){c.fillStyle=['#8fa4d6','#efd88e','#e8b9b5'][k%3];c.fillRect(30+(k%3)*155,70+Math.floor(k/3)*150,130,120)}},512,320)}),0,.27,-.275);ls.rotation.x=-.25;ls.castShadow=false;
+ const mon=grp(d,1.3,0,-.45);mon.name='study-monitor';box(mon,2.3,1.36,.08,P.ink,0,2.28,0);
+ const scr=add(mon,new T.PlaneGeometry(2.16,1.22),new T.MeshBasicMaterial({map:osTexture()}),0,2.28,.045);scr.castShadow=false;scr.name='os-screen';
+ cyl(mon,.03,.03,.32,brass,0,1.5,-.06,10);box(mon,.5,.03,.32,brass,0,1.37,-.02);
+ // Keyboard and mouse.
  box(d,.95,.03,.3,'#efe7da',1.3,1.37,.35);for(let k=0;k<4;k++)box(d,.85,.008,.04,'#d8cfc0',1.3,1.388,.24+k*.07);
  ball(d,.055,'#efe7da',1.95,1.38,.4).scale.set(1,.5,1.4);
  // Open notebook with sticky notes and a pen.
@@ -116,8 +113,8 @@ export function studioDesk(g){
 function puyolPhoto(mesh,src){if(typeof window==='undefined')return;new T.TextureLoader().load(new URL('./'+src,import.meta.url).href,t=>{t.colorSpace=T.SRGBColorSpace;mesh.material=new T.MeshStandardMaterial({map:t,roughness:.6})})}
 
 /* ---------------------------------------------------------------- chair */
-export function studioChair(g){
- const ch=grp(g,-.3,0,-1.4);ch.name='study-chair';const v=velvet();
+export function studioChair(g,x=-.3,z=-1.4,ry=0){
+ const ch=grp(g,x,0,z,ry);ch.name='study-chair';const v=velvet();
  add(ch,new T.CapsuleGeometry(.36,.4,6,16),v,0,.76,0).rotation.z=Math.PI/2;
  const back=add(ch,new T.CapsuleGeometry(.34,.5,6,16),v,0,1.32,-.38);back.scale.set(1,1,.42);
  for(const s of [-1,1]){box(ch,.06,.04,.42,P.ink,s*.46,.98,-.02);box(ch,.04,.2,.04,P.ink,s*.46,.86,-.12)}
@@ -196,3 +193,39 @@ export function studyCorner(g){
  ball(fl,.07,new T.MeshBasicMaterial({color:'#fff1c4'}),0,2.08,0);
  const glow=new T.PointLight('#ffdca0',.8,4,2);glow.position.set(0,2.0,0);fl.add(glow);
 }
+
+/* ------------------------------------------------- Datrio OS on screen */
+export const OS_FOLDERS=['Tableros','Proyectos','Ideas ML','Fotos','Cursos','Libros'];
+function osTexture(){return canvas((c,w,h)=>{
+ const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#a3233a');g.addColorStop(1,'#6e1020');c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.globalAlpha=.08;c.fillStyle='#FFEDAD';c.font='italic 700 230px Georgia';c.textAlign='center';c.fillText('datrio',w*.6,h*.72);c.globalAlpha=1;
+ c.fillStyle='#3D2722';c.fillRect(0,0,w,34);c.fillStyle='#FFEDAD';c.font='700 20px Segoe UI, Arial';c.textAlign='left';c.fillText('Datrio OS',18,24);c.textAlign='right';c.fillText('✦ 09:41',w-18,24);
+ OS_FOLDERS.forEach((name,i)=>{const x=70+(i%3)*150,y=80+Math.floor(i/3)*170;
+  c.fillStyle='#d9bd62';c.beginPath();c.roundRect?c.roundRect(x,y,92,18,5):c.rect(x,y,92,18);c.fill();
+  c.fillStyle='#FFEDAD';c.beginPath();c.roundRect?c.roundRect(x,y+10,120,82,8):c.rect(x,y+10,120,82);c.fill();c.strokeStyle='#3D2722';c.lineWidth=3;c.stroke();
+  c.fillStyle='#FFF8EE';c.font='600 21px Segoe UI, Arial';c.textAlign='center';c.fillText(name,x+60,y+122)});
+ const wx=w-330,wy=80;c.fillStyle='#FFF8EE';c.fillRect(wx,wy,280,330);c.strokeStyle='#3D2722';c.lineWidth=4;c.strokeRect(wx,wy,280,330);
+ c.fillStyle='#C8D9EC';c.fillRect(wx,wy,280,40);['#8E1825','#efd88e','#8fa4d6'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(wx+22+i*22,wy+20,7,0,7);c.fill()});
+ c.fillStyle='#3D2722';c.font='700 18px Segoe UI, Arial';c.textAlign='left';c.fillText('Tableros',wx+92,wy+27);
+ [[.55,'#8E1825'],[.8,'#8fa4d6'],[.4,'#efd88e'],[.95,'#8E1825'],[.7,'#8fa4d6']].forEach(([v,col],i)=>{c.fillStyle=col;c.fillRect(wx+30+i*48,wy+300-v*210,32,v*210)});
+ c.fillStyle='rgba(255,248,238,.18)';c.fillRect(w/2-190,h-62,380,48);['#FFEDAD','#C8D9EC','#FFF8EE','#e8b9b5'].forEach((col,i)=>{c.fillStyle=col;c.fillRect(w/2-150+i*82,h-54,40,32)});
+},1024,580)}
+
+/* --------------------------------------------- Sandra, seen from behind */
+// Seated at the desk, facing the monitor (−z), so the camera sees her back and long hair.
+export function sandraBack(g,x=1.3,z=1.35){
+ const s=grp(g,x,0,z);s.name='sandra-back';
+ const blouse=new T.MeshPhysicalMaterial({color:'#fbf3e6',roughness:.7,sheen:.6,sheenColor:new T.Color('#ffffff')});
+ const skin=mat('#e9b896',.6),hair=new T.MeshPhysicalMaterial({color:'#4a2a20',roughness:.5,sheen:.8,sheenColor:new T.Color('#8a5a44'),sheenRoughness:.4});
+ const limb=(a,b,r,m)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),len=A.distanceTo(B);const o=add(s,new T.CapsuleGeometry(r,len,6,14),m,0,0,0);o.position.copy(A).lerp(B,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().sub(A).normalize());return o};
+ const hips=add(s,new T.SphereGeometry(.34,24,16),mat('#3d4a6b',.7),0,1.2,.05);hips.scale.set(1.15,.55,1);
+ const torso=add(s,new T.CapsuleGeometry(.3,.5,8,20),blouse,0,1.66,.02);torso.scale.set(1.18,1,.72);
+ add(s,new T.CylinderGeometry(.075,.085,.16,14),skin,0,2.12,0);
+ const head=grp(s,0,2.38,-.02);add(head,new T.SphereGeometry(.24,24,18),skin,0,0,0).scale.set(.95,1.05,1);
+ // Hair: a full crown, then long soft lengths down the back and over the shoulders.
+ add(head,new T.SphereGeometry(.27,26,18),hair,0,.04,.035).scale.set(1,1.02,1);
+ const back=add(s,new T.CapsuleGeometry(.22,.62,8,18),hair,0,1.96,.17);back.scale.set(1.28,1,.5);
+ for(const sx of [-1,1]){const lock=add(s,new T.CapsuleGeometry(.085,.5,6,12),hair,sx*.24,2.0,.06);lock.rotation.z=sx*.12;lock.rotation.x=-.08}
+ // Arms reach forward to the keyboard.
+ for(const sx of [-1,1]){limb([sx*.38,1.93,0],[sx*.46,1.56,-.32],.085,blouse);limb([sx*.46,1.56,-.32],[sx*.2,1.44,-.74],.075,blouse);add(s,new T.SphereGeometry(.065,14,10),skin,sx*.18,1.43,-.8)}
+ s.userData.head=head;return s}
