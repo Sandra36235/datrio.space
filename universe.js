@@ -19,7 +19,7 @@ const data={
   dog:{name:'Puyol',title:'El compañero más pispireto.',text:'Puyol tiene su propio rincón aquí: una cama mullida, su platito de agua y muchas ganas de acompañarme, incluso cuando estoy trabajando.'},
   work:{name:'Datos & marketing',title:'De la información a una decisión.',text:'Trabajo con datos y marketing. Me interesa entender lo que pasa, formular preguntas y convertir el análisis en decisiones. Aquí iremos incorporando mis proyectos reales.'},
   board:{name:'Docencia',title:'Aprender es conectar ideas.',text:'También soy profesora. Datrio será un lugar para compartir información sobre datos y mostrar proyectos de estudiantes con su autoría y autorización.'},
-  degrees:{name:'Mi formación',title:'Ingeniería como punto de partida.',text:'Soy ingeniera industrial y de sistemas. Esa mirada conecta mi trabajo con datos, marketing y docencia. Los diplomas ilustrados son genéricos; sus datos reales quedan pendientes.'}
+  degrees:{name:'Mi formación',title:'Ingeniería como punto de partida.',text:'Ingeniera industrial y de sistemas, MBA y tres diplomados en datos y analítica. Entra para ver mis títulos de cerca, mi ruta y mi experiencia.'}
 };
 const points={salon:[['coffee',[-6.35,1.9,-2.3]],['books',[-5.2,3,-4.7]],['toolbox',[-6.22,1.45,1.32]],['tech',[-2.67,2.1,-4.8]],['titles',[-2.6,3.35,-5.4]],['music',[3.9,1.9,-4.7]],['chess',[.1,1,1.8]],['dog',[5.8,.55,2.55]]],estudio:[['work',[1.5,2.5,-.4]],['board',[3,3,-3.7]],['degrees',[-.3,3.3,-3.8]],['dog',[2.1,.8,2.8]]]};
 const dayHemi=new T.Color(0xfff6e6),nightHemi=new T.Color(0x2a2350);
