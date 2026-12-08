@@ -33,10 +33,10 @@ assert.equal(introProgress(INTRO_MS*3),1);
 assert.ok(near(introProgress(INTRO_MS/2),.5));
 assert.ok(INTRO_MS>=14000&&INTRO_MS<=20000,'intro lasts 14-20 seconds');
 
-// Studio intro: a shorter tour of the study.
-assert.deepEqual(STUDIO_CHAPTERS.map(c=>c.id),['estudio','tablero','pizarra','diplomas']);
+// Studio intro: a short tour of the Lego worktable.
+assert.deepEqual(STUDIO_CHAPTERS.map(c=>c.id),['estudio','tableros','robot','idea']);
 assert.ok(STUDIO_MS>=8000&&STUDIO_MS<=12000,'studio intro lasts 8-12 seconds');
 assert.ok(near(introProgress(STUDIO_MS/2,STUDIO_MS),.5));
-assert.ok(nearVec(shotAt(1,STUDIO_CHAPTERS).focus,[-.6,3.05,-3.9]),'studio intro ends on the diplomas');
+assert.ok(nearVec(shotAt(1,STUDIO_CHAPTERS).focus,[0,1,-2.2]),'studio intro ends on Sandra building the next idea');
 
 console.log('Tour math checks passed.');

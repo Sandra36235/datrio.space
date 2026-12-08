@@ -283,3 +283,6 @@ html body #library-transition .transition-book{display:none}
  body.menu-open .topbar nav .about-link{background:var(--paper)!important;margin-top:6px!important}
  body.menu-open::after{content:'';position:fixed;inset:0;z-index:55;background:rgba(61,39,34,.45)}
 }
+
+/* Pins the 3D view hides (off-screen, or the studio on phones) must really disappear. */
+.pin[hidden]{display:none!important}

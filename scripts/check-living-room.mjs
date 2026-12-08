@@ -30,7 +30,7 @@ for(const room of [makeSalon(),makeStudio()]){
  console.log(room.name||'studio', 'builds successfully');
 }
 console.log('Animation and navigation checks passed.');
-const {LEGO_KEYS}=await import('../studio-lego.js?v=1');
+const {LEGO_KEYS}=await import('../studio-lego.js?v=3');
 assert.deepEqual(LEGO_KEYS,['dashboards','routes','pricing','etl','robot','forecast','teaching','trackmiau','eusebios','idea']);
 const studio=makeStudio();studio.updateWorldMatrix(true,true);
 for(const key of [...LEGO_KEYS,'sandra']){const g=studio.getObjectByName('lego-'+key);assert(g,key+': build missing');

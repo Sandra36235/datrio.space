@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.js';
-import {makeLegoStudio} from './studio-lego.js?v=1';
+import {makeLegoStudio} from './studio-lego.js?v=3';
 import {createPoodle3D} from './poodle3d.js?v=pastel-21';
 import {botanical,pillow,addRoomLife} from './room-life.js?v=pastel-22';
 import {coffeeBar,teachingCorner,musicCorner} from './salon-corners.js?v=pastel-21';

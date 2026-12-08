@@ -158,8 +158,8 @@ export function makeLegoStudio(){
  block(room,11.6,.3,6.6,K.oak,0,-.15,0).name='table-top';block(room,11.7,.06,6.7,'#B7854F',0,-.33,0);
  for(const x of [-5.4,5.4])for(const z of [-2.9,2.9])block(room,.35,3,.35,'#B7854F',x,-1.8,z);
  // Back wall with the brick mosaic and a shelf of parts bins.
- block(room,40,14,.2,K.columbia,0,-1.5,-5.6).receiveShadow=true;block(room,40,.2,24,'#E9DCC8',0,-3.3,4).receiveShadow=true;
- const wall=sub(room,-1.9,1.7,-5.45);mosaic(wall);
+ block(room,40,22,.2,K.columbia,0,2.5,-5.6).receiveShadow=true;block(room,40,.2,24,'#E9DCC8',0,-3.3,4).receiveShadow=true;
+ const wall=sub(room,-3.7,1.7,-5.45);mosaic(wall);
  const shelf=sub(room,4.6,1.7,-5.3),sk=kit(shelf);block(shelf,2.4,.08,.5,K.oak,0,0,0);
  [K.cherry,K.yellow,K.blue,K.green].forEach((c,i)=>{block(shelf,.5,.32,.42,c,-.84+i*.56,.2,0);sk.brick(2,1,3,c,-.84+i*.56,.36,0)});sk.finish();
  const builds={};
