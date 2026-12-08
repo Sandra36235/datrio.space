@@ -79,4 +79,5 @@ export const TRASH=[
  {name:'reporte_con_47_colores.pbix',why:'Ahora uso paletas. De nada.'},
  {name:'excel_con_celdas_combinadas.xlsx',why:'Las celdas combinadas son el enemigo.'},
  {name:'eje_que_no_empieza_en_cero.png',why:'Exageraba un 2 % como si fuera un 200 %.'}];
-export const PUYOL_MOODS=['Mi compañero de cuatro patas. Siempre en mi escritorio.','Experto en siestas largas y en acompañarme a trabajar.','Cada idea de este escritorio tuvo a Puyol cerca.','Gracias por tanto, Puyol. ♥'];
+// The song playing on the desktop (Sandra's pick). We don't stream audio: the button opens Spotify.
+export const NOW_PLAYING={title:'Kilómetros',artist:'Los Caligaris',href:'https://open.spotify.com/search/Kil%C3%B3metros%20Los%20Caligaris',len:'3:52'};

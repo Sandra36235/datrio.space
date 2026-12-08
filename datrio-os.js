@@ -1,6 +1,6 @@
 // Datrio OS: the desktop on Sandra's monitor, opened full screen in HTML.
 // Icons, notes and windows can be dragged; windows minimise to the taskbar.
-import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,WALLPAPER,START_MENU,NOTES,TRASH,PUYOL_MOODS} from './datrio-os-data.js?v=4';
+import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,WALLPAPER,START_MENU,NOTES,TRASH,NOW_PLAYING} from './datrio-os-data.js?v=5';
 import {ICONS} from './datrio-os-icons.js?v=3';
 
 let quoteTimer=0,fromRect=null,closing=false,root=null,onCloseCb=null,lastFocus=null,clockTimer=0,toastTimer=0,prevOverflow='',z=10,cascade=0,mood=0;
@@ -28,7 +28,10 @@ export function openOS({onClose,from}={}){
   <main class="os-desk">
    <div class="os-icons">${icons.map(ic=>ic.href?`<a class="os-icon" data-id="${ic.id}" href="${ic.href}" ${ic.download?'download':''} title="${esc(ic.tip)}">${ic.html}</a>`:`<button type="button" class="os-icon" data-id="${ic.id}" ${ic.trash?'data-trash':`data-folder="${ic.folder}"`} title="${esc(ic.tip)}">${ic.html}</button>`).join('')}</div>
    ${NOTES.map(noteHTML).join('')}
-   <button type="button" class="os-puyol" title="Tócalo"><img src="art/puyol/puyol-3.webp" alt=""><span><b>Puyol ♥</b><small>${esc(PUYOL_MOODS[0])}</small></span></button>
+   <section class="os-music playing" aria-label="Reproduciendo"><span class="os-vinyl" aria-hidden="true"><i></i></span>
+    <span class="os-track"><small>Sonando ahora <span class="os-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></small><b>${esc(NOW_PLAYING.title)}</b><em>${esc(NOW_PLAYING.artist)}</em>
+     <span class="os-progress" aria-hidden="true"><i></i></span></span>
+    <span class="os-music-btns"><button type="button" class="os-play" aria-label="Pausar">❚❚</button><a href="${NOW_PLAYING.href}" target="_blank" rel="noopener" aria-label="Escuchar ${esc(NOW_PLAYING.title)} en Spotify">♫ ↗</a></span></section>
    <div class="os-toast" role="status">${phone()?'¡Hola! Bienvenid@ a mi compu. Toca lo que quieras: <em>no se rompe nada</em> (creo).':'¡Hola! Bienvenid@ a mi compu. Arrastra lo que quieras: <em>no se rompe nada</em> (creo).'}</div>
    <div class="os-layer"></div>
   </main>
@@ -44,7 +47,8 @@ export function openOS({onClose,from}={}){
  startBtn.onclick=()=>toggleStart(menu.hidden);
  menu.querySelector('[data-action="shutdown"]').onclick=()=>{toggleStart(false);shutdown()};
  root.querySelector('.os-desk').addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('.os-start'))toggleStart(false)});
- root.querySelector('.os-puyol').onclick=e=>{const b=e.currentTarget;mood=(mood+1)%PUYOL_MOODS.length;b.querySelector('small').textContent=PUYOL_MOODS[mood];b.classList.remove('wag');void b.offsetWidth;b.classList.add('wag')};
+ const music=root.querySelector('.os-music'),play=music.querySelector('.os-play');
+ play.onclick=()=>{const on=music.classList.toggle('playing');play.textContent=on?'❚❚':'▶';play.setAttribute('aria-label',on?'Pausar':'Reproducir')};
  layoutIcons();
  root.querySelectorAll('.os-icon').forEach(ic=>draggable(ic,ic,()=>{if(ic.dataset.trash!==undefined)openTrash();else if(ic.dataset.folder)openFolder(+ic.dataset.folder)}));
  root.querySelectorAll('.os-sticky').forEach(n=>draggable(n,n,null));

@@ -116,3 +116,10 @@ console.log('All four interactive stations are reachable and restore their props
  const all=JSON.stringify([os.NOTES,os.PUYOL_MOODS]);assert(!/sacar a Puyol|galleta|durmiendo|vigilando/i.test(all),'Puyol passed away: no walks or present-tense jokes');
  for(const k of [...os.FOLDERS.map(f=>f.name),'cv','trash'])assert(/^<svg[\s\S]*<\/svg>$/.test(ICONS[k]||''),'Icon missing for '+k);
  console.log('Icons:',Object.keys(ICONS).length,'· Whitman and Puyol fixed');}
+
+// The desktop widget is a song now playing: «Kilómetros» by Los Caligaris, with a real place to listen.
+{const os=await import('../datrio-os-data.js');const np=os.NOW_PLAYING;
+ assert(np&&np.title==='Kilómetros'&&np.artist==='Los Caligaris','Now playing: Kilómetros, Los Caligaris');
+ assert(/^https:\/\/open\.spotify\.com\//.test(np.href),'Listen link goes to Spotify');
+ assert(!os.PUYOL_MOODS,'The Puyol widget is gone');
+ console.log('Now playing:',np.title,'·',np.artist);}
