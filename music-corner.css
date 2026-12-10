@@ -44,3 +44,18 @@
 
 @media (prefers-reduced-motion:reduce){.mc-disc{animation:none}.mc-ticket,.mc-disc{transition:none}}
 @media (max-width:560px){.mc-records{grid-template-columns:1fr 1fr;gap:20px 14px}.mc-info b{font-size:17px}.mc-info small{font-size:12px}}
+/* Real album covers. */
+.mc-sleeve{overflow:hidden}
+.mc-sleeve .mc-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mc-sleeve-n{z-index:1;left:8px;bottom:8px;padding:3px 8px;border-radius:9px;background:rgba(255,248,238,.9);font-size:18px;opacity:1}
+.mc-album{font:italic 500 14px var(--sign,serif);color:var(--cherry,#8E1825);margin-top:-2px}
+.mc-ticket{grid-template-columns:92px 1fr 92px;overflow:visible}
+.mc-ticket-cover{width:92px;height:100%;min-height:104px;object-fit:cover;border-radius:12px 0 0 12px;border-right:3px solid var(--chocolate,#3D2722)}
+.mc-ticket-main{background:linear-gradient(90deg,rgba(255,248,238,.93),rgba(255,248,238,.78)),var(--cover) center/cover}
+.mc-ticket .mc-stub{background:linear-gradient(rgba(255,248,238,.8),rgba(255,248,238,.8)),var(--cover) center/260%;border-radius:0 12px 12px 0}
+.mc-admit i{text-transform:none;letter-spacing:0;font:italic 500 12px var(--sign,serif)}
+.mc-ticket.dream .mc-ticket-cover{filter:grayscale(.6) opacity(.8)}
+.mc-credit{margin:22px 0 0;font-size:12px;opacity:.6}
+.mc-tickets{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));overflow-x:clip;padding:14px 12px 12px 4px}
+.mc-ticket{grid-template-columns:84px minmax(0,1fr) 84px}.mc-ticket-cover{width:84px}
+@media (max-width:420px){.mc-ticket{grid-template-columns:70px minmax(0,1fr) 74px}.mc-ticket-cover{width:70px}.mc-ticket h3{font-size:18px}}

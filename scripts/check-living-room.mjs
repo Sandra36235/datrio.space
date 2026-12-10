@@ -171,3 +171,11 @@ assert(/Argentina/.test(M.DREAMS[1].city+M.DREAMS[1].country),'Coldplay in Argen
  const css=fs.readFileSync(new URL('../music-corner.css',import.meta.url),'utf8');assert(/@keyframes\s+cc-spin|@keyframes\s+mc-spin/.test(css)&&/prefers-reduced-motion/.test(css),'Vinyls spin, and stop for reduced motion');
  const h=fs.readFileSync(new URL('../rincon.html',import.meta.url),'utf8');const mus=h.slice(h.indexOf("key==='music'"),h.indexOf("key==='dog'"));assert(/music-corner\.js/.test(mus),'Music corner loads its module');
  console.log('Music: vinyls spin and concerts are on the wall');}
+{const fs=await import('node:fs');const M=await import('../music-corner.js?covers');
+ const art=/^https:\/\/is1-ssl\.mzstatic\.com\/image\/thumb\/.+\/600x600bb\.jpg$/;
+ assert(M.RECORDS.every(r=>r.album&&art.test(r.cover)),'Every record shows its real album cover');
+ assert(M.CONCERTS.every(c=>c.album&&art.test(c.cover))&&M.DREAMS.every(c=>art.test(c.cover)),'Every ticket carries the artist\'s album art');
+ assert.equal(M.RECORDS.find(r=>r.name==='Gustavo Cerati').album,'Bocanada');
+ const js=fs.readFileSync(new URL('../music-corner.js',import.meta.url),'utf8');assert(/class="mc-cover"/.test(js)&&/loading="lazy"/.test(js),'Covers are real <img> tags, loaded lazily');
+ assert(/Apple Music/.test(js),'Cover credit shown');
+ console.log('Music: real covers on sleeves and tickets');}
