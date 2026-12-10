@@ -146,7 +146,7 @@ function drawBoard(c,w,h,photo){
  c.fillStyle='#7a6670';c.font='italic 20px Georgia';c.fillText('datos · docencia · café',460,392);
  for(const [x,y,col,r] of [[690,440,'#efd88e',-.08],[748,462,'#e8b9b5',.06],[700,470,'#c9d4f0',.1]]){c.save();c.translate(x,y);c.rotate(r);c.fillStyle=col;c.fillRect(-26,-24,52,48);c.restore()}
 }
-function boardTexture(){const t=canvas((c,w,h)=>drawBoard(c,w,h,null),808,512);if(typeof Image==='undefined')return t;const img=new Image();img.onload=()=>{drawBoard(t.image.getContext('2d'),808,512,img);t.needsUpdate=true};img.src='art/sandra-foto.webp?v=1';return t}
+function boardTexture(){const t=canvas((c,w,h)=>drawBoard(c,w,h,null),808,512);if(typeof Image==='undefined')return t;const img=new Image();img.onload=()=>{drawBoard(t.image.getContext('2d'),808,512,img);t.needsUpdate=true};img.src='art/sandra-foto.webp?v=2';return t}
 export function studioWhiteboard(g){
  const wb=grp(g,2.7,0,-4.0);wb.name='study-whiteboard';
  box(wb,3.0,1.95,.06,P.oak,0,2.55,0);picture(wb,2.86,1.81,boardTexture(),0,2.55,.04);

@@ -186,3 +186,6 @@ assert(/Argentina/.test(M.DREAMS[1].city+M.DREAMS[1].country),'Coldplay in Argen
  const sp=fs.readFileSync(new URL('../studio-pieces.js',import.meta.url),'utf8');assert(/art\/sandra-foto\.webp/.test(sp),'Her photo is pinned on the whiteboard');
  assert(fs.existsSync(new URL('../art/sandra-foto.webp',import.meta.url)),'Photo file exists');
  console.log('Study: tech leads here, and the whiteboard is about me');}
+{const fs=await import('node:fs');const u=fs.readFileSync(new URL('../universe.js',import.meta.url),'utf8');const a=u.slice(u.indexOf('function aboutMe'),u.indexOf('// Sandra\'s computer'));
+ for(const w of ['Sanat Pharma','Bata Group','estoiloca','Honestidad','ética','misma cuerda','docs/CV-Sandra-Abasto.pdf'])assert(a.includes(w),'Sobre mí mentions '+w);
+ console.log('Sobre mí: CV, values and voice');}

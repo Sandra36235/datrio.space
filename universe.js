@@ -3,7 +3,7 @@ import * as T from './vendor/three.module.js';
 import {mountLogo,LOGO_MS} from './brand/logo-anim.js?v=3';
 import {startTour} from './tour.js?v=pastel-23';
 import {startMobile} from './mobile.js?v=4';
-import {makeSalon,makeStudio,applySalonArt} from './rooms.js?v=pastel-29';
+import {makeSalon,makeStudio,applySalonArt} from './rooms.js?v=pastel-30';
 import {animateRoom} from './room-life.js?v=pastel-23';
 import {openOS,isOSOpen} from './datrio-os.js?v=12';
 let stageVisible=true,lastShadow=0;
@@ -56,12 +56,18 @@ function enterObject(key){
 }
 // The study whiteboard: her photo and a few lines about her.
 function aboutMe(){open(title('SOBRE MÍ','Hola, soy Sandra.')+
- '<div class="about-me"><img src="art/sandra-foto.webp?v=1" alt="Sandra Abasto" width="280" height="350"><div>'+
- '<p>Trabajo con datos y marketing: tableros en Power BI, SQL y Python para pasar de los datos a las preguntas, y de las preguntas a las decisiones.</p>'+
- '<p>También soy profesora: enseño en la UPB (pregrado y posgrado), en la Bolsa Boliviana de Valores y en Datrio Academy.</p>'+
- '<p>Fuera de la pantalla: café de especialidad y matcha, rock argentino, ukelele y conciertos. Y Puyol, mi poodle (2016–2025), que sigue cuidando el salón.</p>'+
- '<div class="about-actions"><a class="detail-action" href="'+cornerPage+'?zona=board&desde=estudio">Mi docencia ↗</a><a class="detail-action" href="mailto:sandra36235@gmail.com">Escríbeme ↗</a></div>'+
- '</div></div>')}
+ '<div class="about-me"><img src="art/sandra-foto.webp?v=2" alt="Sandra Abasto" width="320" height="400"><div>'+
+ '<p class="about-role">Senior Business Analyst · Commercial Analytics &amp; RGM · Docente de posgrado</p>'+
+ '<p>Transformo datos en crecimiento de ingresos. Hoy lidero Business Intelligence en Sanat Pharma; antes armé BI y pricing en Bata Group. Modelos de datos, ETLs, forecasting, pricing y tableros ejecutivos, con IA y soluciones propias para llevar las ideas hasta producción. Y doy clases de pregrado y posgrado en BI, IA y ciencia de datos.</p>'+
+ '<p>Soy una apasionada por la vida y por aprender. Practico el agradecimiento y trato de ser estoica… aunque a veces me sale más bien <em>estoiloca</em>. Quiero conocer el mundo y nuevas empresas donde pueda aportar mi toque de creatividad.</p>'+
+ '</div></div>'+
+ '<div class="about-grid">'+
+ '<section><h3>Cómo trabajo</h3><div class="chips"><span>Liderazgo de equipos</span><span>Storytelling con datos</span><span>Pensamiento analítico</span><span>Creatividad</span><span>Empatía (terriblemente)</span><span>Cultura de equipo</span><span>Aprendizaje continuo</span></div></section>'+
+ '<section><h3>No negociables</h3><p><b>Honestidad</b> y <b>ética</b>. Mis valores son muy marcados y no vienen en versión beta.</p></section>'+
+ '<section><h3>La letra chica</h3><p>Perfeccionista y muy exigente: me gusta el trabajo de calidad, el de verdad. La paciencia la sigo entrenando, con resultados prometedores.</p></section>'+
+ '</div>'+
+ '<blockquote class="about-quote">Mientras más personas sepan más cosas, mejor: todos tiramos de la misma cuerda.</blockquote>'+
+ '<div class="about-actions"><a class="detail-action" href="docs/CV-Sandra-Abasto.pdf" target="_blank" rel="noopener">Ver mi CV ↗</a><a class="detail-action" href="'+cornerPage+'?zona=board&desde=estudio">Mi docencia ↗</a><a class="detail-action" href="mailto:sandra36235@gmail.com">Escríbeme ↗</a></div>')}
 // Sandra's computer: the camera leans over her shoulder, then Datrio OS opens.
 export const COMPU_SHOT={angle:.12,elevation:.3,zoom:3.2,focus:[1.3,2.15,-.2]};
 function openComputer(){if(dialog.open||isOSOpen())return;if(active!=='estudio')chooseRoom('estudio');clearHover();setShot(COMPU_SHOT);

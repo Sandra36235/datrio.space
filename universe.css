@@ -19,3 +19,12 @@
 .about-me p{margin:0 0 12px}
 .about-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 @media (max-width:560px){.about-me{grid-template-columns:1fr}.about-me img{max-width:180px}}
+.about-role{font-weight:700;color:#8E1825;letter-spacing:.01em}
+.about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 6px}
+.about-grid section{padding:14px 16px;border:2px solid #3D2722;border-radius:16px;background:#FFF8EE}
+.about-grid section:nth-child(2){background:#FFEDAD}.about-grid section:nth-child(3){background:#C8D9EC}
+.about-grid h3{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.about-grid p{margin:0;font-size:14px}
+.about-grid .chips{display:flex;flex-wrap:wrap;gap:6px}.about-grid .chips span{padding:4px 9px;border-radius:999px;border:1.5px solid #3D2722;background:#fff;font-size:12px}
+.about-quote{margin:14px 0;padding:10px 16px;border-left:4px solid #8E1825;font-style:italic;font-size:17px}
+@media (max-width:720px){.about-grid{grid-template-columns:1fr}}
