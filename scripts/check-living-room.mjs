@@ -143,3 +143,17 @@ console.log('All four interactive stations are reachable and restore their props
 {const fs=await import('node:fs');const h=fs.readFileSync(new URL('../rincon.html',import.meta.url),'utf8');const chess=h.slice(h.indexOf("key==='chess'"),h.indexOf("key==='coffee'"));
  assert(/Proyectos de <em>BI<\/em>[^\n]*app\.powerbi\.com\/view\?r=eyJrIjoiYmNlNGQ0NTUt/.test(chess),'Chess BI card opens the Retail Andino Power BI report');
  console.log('Chess: the BI card opens Retail Andino');}
+{const fs=await import('node:fs');const {CAFES}=await import('../cafes-data.js');const {coffeeStats,recipe}=await import('../coffee-stats.js');
+ assert.equal(CAFES.length,42,'All 42 café pins she marked');
+ assert(CAFES.every(c=>c.lat<-17.3&&c.lat>-17.45&&c.lon<-66.1&&c.lon>-66.2&&c.n&&c.brand),'Every café has a name, a brand and sits in Cochabamba');
+ const s=coffeeStats(CAFES);assert.equal(s.pins,42);assert.equal(s.places,32,'32 distinct cafés (BlackSoul, Capresso… have branches)');
+ assert.deepEqual([s.topChain.name,s.topChain.count],['Capresso',4],'Capresso is the most visited chain');
+ assert.deepEqual([s.topStreet.name,s.topStreet.count],['Fidel Anze',4],'Fidel Anze is the coffee street');
+ assert(s.farthest.km>3&&s.farthest.km<8,'Farthest café is a few km from Plaza 14 de Septiembre');
+ assert.deepEqual(recipe('v60',1),{coffee:15,water:250,temp:93},'V60 for one');assert.deepEqual(recipe('v60',2),{coffee:30,water:500,temp:93},'V60 scales');
+ assert.equal(recipe('matcha',1).temp,80,'Matcha water at 80 °C');
+ const h=fs.readFileSync(new URL('../rincon.html',import.meta.url),'utf8');const cof=h.slice(h.indexOf("key==='coffee'"),h.indexOf("key==='music'"));
+ assert(/coffee-corner\.js/.test(cof),'Coffee corner loads its module');
+ const js=fs.readFileSync(new URL('../coffee-corner.js',import.meta.url),'utf8');assert(/vendor\/leaflet\/leaflet\.js/.test(js)&&/openstreetmap|carto/i.test(js),'Map uses the bundled Leaflet with OSM attribution');
+ assert(fs.existsSync(new URL('../vendor/leaflet/LICENSE',import.meta.url)),'Leaflet licence shipped');
+ console.log('Coffee corner: map, data, passport and brew bar');}

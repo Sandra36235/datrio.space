@@ -1,0 +1,67 @@
+/* Coffee corner: Road Coffee map, coffee in data, passport stamps and the brew bar. */
+.cc-map-wrap{position:relative}
+.cc-map{height:min(520px,70vh);border:3px solid var(--chocolate,#3D2722);border-radius:26px;box-shadow:8px 8px 0 var(--chocolate,#3D2722);overflow:hidden;background:#f3ead8;z-index:0}
+.cc-map-fallback{padding:24px;margin:0;color:var(--ink-soft)}
+.cc-map-badge{position:absolute;left:16px;bottom:16px;z-index:500;padding:12px 16px;border:2.5px solid var(--chocolate,#3D2722);border-radius:18px;background:var(--butter,#FFEDAD);font:600 13px/1.45 var(--ui,system-ui);color:var(--chocolate,#3D2722);transform:rotate(-2deg);pointer-events:none}
+.cc-map-badge b{font:700 20px/1 var(--display);color:var(--cherry,#8E1825)}.cc-map-badge span{opacity:.7;font-weight:500}
+.cc-bolivia{border:2px solid var(--chocolate,#3D2722);border-radius:14px;background:var(--paper,#FFF8EE);padding:7px 12px;font:600 13px var(--ui,system-ui);color:var(--chocolate,#3D2722);cursor:pointer}
+.cc-bolivia:hover{background:var(--butter,#FFEDAD)}
+.leaflet-popup-content{font:14px/1.4 var(--ui,system-ui);color:var(--chocolate,#3D2722)}
+.leaflet-popup-content b{font-family:var(--display);font-size:16px;color:var(--cherry,#8E1825)}
+
+.cc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cc-kpi{display:flex;flex-direction:column;gap:6px;padding:18px;border:3px solid var(--chocolate,#3D2722);border-radius:22px;background:var(--paper,#FFF8EE);box-shadow:6px 6px 0 var(--chocolate,#3D2722);color:var(--chocolate,#3D2722)}
+.cc-kpi:nth-child(2){background:var(--butter,#FFEDAD)}.cc-kpi:nth-child(3){background:var(--columbia,#C8D9EC)}
+.cc-kpi span{font:700 11px/1.2 var(--ui,system-ui);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.cc-kpi b{font:700 clamp(22px,2.6vw,32px)/1.05 var(--display);color:var(--cherry,#8E1825);overflow-wrap:anywhere}
+.cc-kpi small{font-size:13px;opacity:.8}
+.cc-charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.cc-chart{margin:0;padding:18px 20px;border:3px solid var(--chocolate,#3D2722);border-radius:22px;background:var(--paper,#FFF8EE);color:var(--chocolate,#3D2722)}
+.cc-chart figcaption{font:700 16px var(--display);margin-bottom:12px}.cc-chart figcaption small{display:block;font:500 12px var(--ui,system-ui);opacity:.65;margin-top:2px}
+.cc-bars{display:grid;gap:8px}
+.cc-bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr 28px;align-items:center;gap:10px;padding:3px 0;font-size:13px;cursor:default}
+.cc-bar-k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-bar-track{height:14px;border-radius:0 4px 4px 0;background:rgba(61,39,34,.07)}
+.cc-bar-fill{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--cherry,#8E1825);transition:filter .15s}
+.cc-bar:hover .cc-bar-fill{filter:brightness(1.25)}
+.cc-bar b{font-variant-numeric:tabular-nums;text-align:right}
+.cc-tip{position:fixed;z-index:2000;padding:6px 10px;border-radius:10px;background:var(--chocolate,#3D2722);color:var(--paper,#FFF8EE);font:600 12px var(--ui,system-ui);pointer-events:none}
+.cc-table{margin-top:14px;font-size:14px;color:var(--chocolate,#3D2722)}
+.cc-table summary{cursor:pointer;font-weight:600}
+.cc-table table{width:100%;border-collapse:collapse;margin-top:10px}.cc-table td,.cc-table th{text-align:left;padding:5px 8px;border-bottom:1px solid rgba(61,39,34,.12)}
+
+.cc-stamps{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));max-height:460px;overflow:auto}
+.stamp.filled{background:radial-gradient(circle,rgba(142,24,37,.08),transparent 70%);border-style:solid!important;border-color:var(--cherry,#8E1825)!important;color:var(--cherry,#8E1825);font:600 11px/1.15 var(--ui,system-ui);text-align:center;padding:6px;transform:rotate(var(--r))}
+.stamp.filled b{opacity:.45}
+.stamp.top{background:#F6D98A;border-color:#B8860B!important}
+
+.cc-brew{border:3px solid var(--chocolate,#3D2722);border-radius:26px;background:var(--paper,#FFF8EE);box-shadow:8px 8px 0 var(--chocolate,#3D2722);padding:20px;color:var(--chocolate,#3D2722)}
+.cc-brew-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cc-brew-tabs button{border:2px solid var(--chocolate,#3D2722);border-radius:999px;background:#fff;padding:7px 16px;font:600 14px var(--ui,system-ui);color:inherit;cursor:pointer}
+.cc-brew-tabs button[aria-selected="true"]{background:var(--cherry,#8E1825);color:var(--paper,#FFF8EE);border-color:var(--cherry,#8E1825)}
+.cc-brew-body{display:grid;grid-template-columns:1fr 1.3fr;gap:22px}
+.cc-cups{display:flex;align-items:center;gap:10px;font-weight:600}.cc-cups input{accent-color:var(--cherry,#8E1825);flex:1}
+.cc-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.cc-nums div{display:flex;flex-direction:column;align-items:center;padding:12px 6px;border-radius:18px;background:var(--butter,#FFEDAD);border:2px solid var(--chocolate,#3D2722)}
+.cc-nums b{font:700 30px/1 var(--display);color:var(--cherry,#8E1825);font-variant-numeric:tabular-nums}.cc-nums span{font-size:12px;opacity:.8;margin-top:4px;text-align:center}
+.cc-grind{margin:0;font-size:14px}
+.cc-steps ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.cc-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:8px;padding:10px 12px;border-radius:14px;border:2px solid rgba(61,39,34,.15);background:#fff;transition:background .3s,border-color .3s}
+.cc-steps li span{grid-column:1/3;font-size:13px;opacity:.8;margin-top:2px}.cc-steps li small{opacity:.6;align-self:center}
+.cc-steps li.now{border-color:var(--cherry,#8E1825);background:#fde7e2}
+.cc-steps li.done{opacity:.55}.cc-steps li.done b::after{content:' ✓';color:#5d7f2f}
+.cc-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.cc-timer span{font:700 30px var(--display);font-variant-numeric:tabular-nums;color:var(--cherry,#8E1825)}
+.cc-timer .pill{cursor:pointer;font:inherit;font-weight:600}
+.cc-brew-note{margin:16px 0 0;font-style:italic;opacity:.8}
+
+@media (max-width:760px){
+ .cc-kpis{grid-template-columns:1fr 1fr}.cc-charts,.cc-brew-body{grid-template-columns:1fr}
+ .cc-map{height:420px}.cc-map-badge{font-size:12px;left:10px;bottom:10px}
+}
+/* OpenStreetMap tiles, softened to Datrio's cream. */
+.cc-map .leaflet-tile-pane{filter:sepia(.28) saturate(.75) brightness(1.04) contrast(.95)}
+/* The passport card keeps its wine colours over the maximalist card palette. */
+html body .card.passport-cta{background:linear-gradient(155deg,#8e1a3a,#5e0a24 70%,#4a061c);color:#fbf1e1}
+html body .card.passport-cta h3{color:#fbf1e1}html body .card.passport-cta h3 em{color:var(--butter)}
+html body .card.passport-cta p{color:rgba(251,241,225,.85)}

@@ -67,15 +67,9 @@ if(key==='tech'){
   card('BI · Power BI','▥','Proyectos de <em>BI</em>','Retail Andino: una cadena de supermercados en Bolivia, de las ventas al pronóstico. Mi tablero, abierto para explorarlo.',{href:'https://app.powerbi.com/view?r=eyJrIjoiYmNlNGQ0NTUtNDQ3Ni00YmYzLWEwZjctYjIxMmJkNDk2ZjIxIiwidCI6IjAyNmIyMTM0LWFkYzQtNDdjYi1iMDJiLTUyYjJjZjcyMDlmNyIsImMiOjR9',ext:1,label:'Ver el tablero'})+
   '</div>';
 }else if(key==='coffee'){
- content.innerHTML=head('01 / Mis métodos','Mis <em>favoritos</em>')+'<div class="cards">'+
-  card('Favorito','◇','<em>V60</em>','Limpia, precisa y un poco caprichosa. Cambias la molienda, el agua o el vertido y ya es otro café. Ciencia con aroma.',null)+
-  card('Favorito','◎','<em>AeroPress</em>','La navaja suiza del café: normal, invertida, suave o intensa. Si el resultado no te gusta, la culpa es tuya, no de ella.',null)+
-  card('Ritual','✿','Matcha <em>tradicional</em>','Tamizar, batir con el chasen, esperar la espuma. No es una bebida: es un ritual.',null)+
-  '</div><div class="chip-groups" style="margin-top:18px"><div><b>También en la barra</b><div class="chips"><span>Espresso</span><span>Chemex</span><span>Sifón</span><span>Moka</span><span>Prensa francesa</span></div></div><div><b>Siempre</b><div class="chips"><span>Cuñapés 🧀</span></div></div><div><b>Debilidad</b><div class="chips"><span>Cafés de autor</span></div></div></div>'+
-  head('02 / Pasaporte de café','¿Me acompañas <em>a llenarlo?</em>')+
-  '<p class="lead">Colecciono cafés de autor en un pasaporte de café. Cada sello es una taza, una conversación y una excusa para salir. Si conoces uno que valga el viaje, cuéntamelo.</p>'+
-  '<div class="passport"><div class="stamps" aria-hidden="true">'+Array.from({length:8},(_,i)=>'<span class="stamp"><b>'+String(i+1).padStart(2,'0')+'</b>sello pendiente</span>').join('')+'</div>'+
-  '<a class="card passport-cta" href="mailto:sandra36235@gmail.com?subject=Un%20caf%C3%A9%20para%20tu%20pasaporte"><div class="card-top"><span class="tag">Recomiéndame</span><span class="card-icon" aria-hidden="true">☕</span></div><h3>Un café para <em>mi pasaporte</em></h3><p>Dime cuál es, dónde queda y qué debería pedir.</p><span class="pill dark">Enviar recomendación <span>↗</span></span></a></div>';
+ document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="coffee-corner.css?v=1">');
+ content.innerHTML='<p class="lead">Preparando la barra…</p>';
+ import('./coffee-corner.js?v=1').then(m=>m.mount(content));
 }else if(key==='music'){
  content.innerHTML=head('01 / Lo que toco','Cuerdas y <em>teclas</em>')+'<div class="cards two">'+
   card('Hace un par de años','♪','<em>Ukelele</em>','Acordes, dedos adoloridos y canciones a medias que igual cuentan como canciones.',null)+
