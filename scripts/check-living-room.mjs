@@ -195,3 +195,6 @@ assert(/Argentina/.test(M.DREAMS[1].city+M.DREAMS[1].country),'Coldplay in Argen
  assert(a.includes('Cultivo la autarquía para compartir con libertad y la ataraxia para acompañar con serenidad.')&&!a.includes('misma cuerda'),'Her new quote');
  assert((a.match(/<span>/g)||[]).length>=12,'At least 12 skills in Cómo trabajo');
  console.log('Hola, soy yo: leads to Sobre mí, new quote and more skills');}
+{const fs=await import('node:fs');const u=fs.readFileSync(new URL('../universe.js',import.meta.url),'utf8');const a=u.slice(u.indexOf('function aboutMe'),u.indexOf('// Sandra\'s computer'));
+ assert(a.includes('el estoicismo y el epicurismo')&&a.includes('solamente <em>estoiloca</em>')&&!a.includes('me sale más bien'),'Her philosophy sentence');
+ console.log('Sobre mí: stoicism and epicureanism');}
