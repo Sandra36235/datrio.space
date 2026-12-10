@@ -131,3 +131,12 @@ console.log('All four interactive stations are reachable and restore their props
  assert(/^https:\/\/open\.spotify\.com\//.test(np.href),'Listen link goes to Spotify');
  assert(!os.PUYOL_MOODS,'The Puyol widget is gone');
  console.log('Now playing:',np.title,'·',np.artist);}
+{const fs=await import('node:fs');const {START_MENU}=await import('../datrio-os-data.js');const js=fs.readFileSync(new URL('../datrio-os.js',import.meta.url),'utf8');
+ const by=n=>START_MENU.find(s=>s.name===n);
+ assert.equal(by('Mi universo').action,'home','Mi universo closes the desktop instead of a same-page link');
+ assert.equal(by('Escríbeme').action,'mail','Escríbeme opens a mail window, not a bare mailto');
+ for(const a of ['home','mail','shutdown'])assert(js.includes(`'${a}'`)||js.includes(`"${a}"`),'Start menu handles '+a);
+ assert(/mail\.google\.com\/mail\/\?view=cm/.test(js)&&/clipboard/.test(js),'Mail window offers Gmail and copy');
+ for(const s of START_MENU)assert(s.href||s.action,'Start item does something: '+s.name);
+ {const css=fs.readFileSync(new URL('../datrio-os.css',import.meta.url),'utf8');assert(/\.os-desk\{[^}]*isolation:isolate/.test(css),'Windows live in their own layer so the start menu is never behind them');}
+ console.log('Start menu: every button does something');}

@@ -6,7 +6,7 @@
 .datrio-os.zoom{opacity:1;transform-origin:0 0;transition:transform .55s cubic-bezier(.6,.05,.25,1),border-radius .55s;border-radius:6px}
 .datrio-os.zoom.on{border-radius:0}
 .datrio-os em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500}
-.os-desk{position:relative;flex:1;overflow:hidden}
+.os-desk{position:relative;flex:1;overflow:hidden;isolation:isolate}
 /* Watermark: the Datrio signature, floating in the sky */
 .os-desk::before{content:'datrio';position:absolute;right:5vw;top:6vh;font:italic 600 clamp(60px,11vw,170px)/1 Fraunces,Georgia,serif;color:#fff;opacity:.28;pointer-events:none;text-shadow:0 4px 30px rgba(255,255,255,.4)}
 
@@ -172,3 +172,5 @@
  .os-start{width:calc(100% - 20px)}
 }
 @media (prefers-reduced-motion:reduce){.os-vinyl,.os-eq i,.os-progress i,.os-art,.os-sticky,.os-cup i,.os-quotes.flip,.datrio-os,.os-win,.os-spine,.os-file,.os-folder-ico,.os-start,.os-toast{transition:none;animation:none}}
+
+.os-mail-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.os-mail-addr{user-select:all;color:var(--os-cherry,#8E1825);word-break:break-all}.os-mail-app{display:inline-block;margin-top:12px;font-size:.85em;color:#3D2722;opacity:.75}

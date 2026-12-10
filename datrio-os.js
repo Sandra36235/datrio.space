@@ -1,6 +1,6 @@
 // Datrio OS: the desktop on Sandra's monitor, opened full screen in HTML.
 // Icons, notes and windows can be dragged; windows minimise to the taskbar.
-import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,WALLPAPER,START_MENU,NOTES,TRASH,NOW_PLAYING} from './datrio-os-data.js?v=6';
+import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,WALLPAPER,START_MENU,NOTES,TRASH,NOW_PLAYING} from './datrio-os-data.js?v=7';
 import {ICONS} from './datrio-os-icons.js?v=3';
 
 let quoteTimer=0,fromRect=null,closing=false,root=null,onCloseCb=null,lastFocus=null,clockTimer=0,toastTimer=0,prevOverflow='',z=10,cascade=0,mood=0;
@@ -45,7 +45,7 @@ export function openOS({onClose,from}={}){
  root.querySelector('.os-exit').onclick=closeOS;
  const startBtn=root.querySelector('.os-startbtn'),menu=root.querySelector('.os-start');
  startBtn.onclick=()=>toggleStart(menu.hidden);
- menu.querySelector('[data-action="shutdown"]').onclick=()=>{toggleStart(false);shutdown()};
+ const acts={'shutdown':shutdown,'home':goHome,'mail':openMail};menu.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{toggleStart(false);acts[b.dataset.action]?.()});
  root.querySelector('.os-desk').addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('.os-start'))toggleStart(false)});
  const music=root.querySelector('.os-music'),play=music.querySelector('.os-play');
  play.onclick=()=>{const on=music.classList.toggle('playing');play.textContent=on?'❚❚':'▶';play.setAttribute('aria-label',on?'Pausar':'Reproducir')};
@@ -170,6 +170,14 @@ function openBook(b){win('book-'+b.title,b.title,el(`<article class="os-note os-
 
 function openTrash(){win('trash','Papelera',el(`<div class="os-files"><p class="os-hint">Cosas que borré y no extraño. <em>¿Vaciar la papelera?</em> No: me recuerdan lo que no quiero repetir.</p><ul class="os-trash">${TRASH.map(t=>`<li>${fileIcon('x')}<span><b>${esc(t.name)}</b><small>${esc(t.why)}</small></span></li>`).join('')}</ul></div>`),'os-small')}
 
+function goHome(){closeOS();setTimeout(()=>{if(location.hash!=='#salon')location.hash='salon'},560)}
+function openMail(){const to=START_MENU.find(s=>s.action==='mail').email,sub='Hola%20Sandra';
+ const box=el(`<article class="os-note os-mail"><h3>¿Hablamos? <em>sin formalidades.</em></h3><p>Escríbeme a <b class="os-mail-addr">${esc(to)}</b>. Respondo, lo prometo.</p>
+  <div class="os-mail-acts"><a class="os-cta" href="https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${sub}" target="_blank" rel="noopener">Escribir en Gmail ↗</a><button type="button" class="os-cta os-copy">Copiar correo</button></div>
+  <a class="os-mail-app" href="mailto:${to}?subject=${sub}">o abrir mi app de correo</a></article>`);
+ const copy=box.querySelector('.os-copy');copy.onclick=()=>{const done=()=>{copy.textContent='¡Copiado! ✦'};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(to).then(done,()=>pick());else pick();
+  function pick(){const r=document.createRange();r.selectNodeContents(box.querySelector('.os-mail-addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Seleccionado: Ctrl+C'}};
+ win('mail','Escríbeme',box,'os-small')}
 function shutdown(){const box=el(`<article class="os-note"><h3>¿Apagar? <em>Jamás.</em></h3><p>Las ideas no tienen botón de off. Pero si ya te vas, te acompaño a la salida.</p><button type="button" class="os-cta">Salir del escritorio</button></article>`);box.querySelector('.os-cta').onclick=closeOS;win('shutdown','Apagar',box,'os-small')}
 
 // Sticky notes: a rotating stoic quote, Whitman, a coffee invitation, a reminder.

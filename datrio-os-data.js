@@ -57,11 +57,11 @@ export const DOCK=[{name:'Formación',href:'formacion.html'},{name:'Escríbeme',
 // Personality: the wallpaper, the start menu, sticky notes and a very honest trash bin.
 export const WALLPAPER='art/os-pradera.svg';
 export const START_MENU=[
- {name:'Mi universo',href:'index.html#salon',note:'Volver al salón'},
+ {name:'Mi universo',action:'home',note:'Volver al salón'},
  {name:'Mi formación',href:'formacion.html',note:'Títulos, experiencia y CV'},
  {name:'La biblioteca',href:'biblioteca.html',note:'Donde vive la docencia'},
  {name:'Caja de herramientas',href:'herramientas.html',note:'Lo que uso todos los días'},
- {name:'Escríbeme',href:'mailto:sandra36235@gmail.com?subject=Hola%20Sandra',note:'Respondo, lo prometo'},
+ {name:'Escríbeme',action:'mail',email:'sandra36235@gmail.com',note:'Respondo, lo prometo'},
  {name:'Apagar',action:'shutdown',note:'(mentira, no se puede)'}];
 export const NOTES=[
  {kind:'quotes',color:'#FFEDAD',rot:-3,label:'Frase del día',quotes:[
