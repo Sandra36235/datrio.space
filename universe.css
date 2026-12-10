@@ -28,3 +28,5 @@
 .about-grid .chips{display:flex;flex-wrap:wrap;gap:6px}.about-grid .chips span{padding:4px 9px;border-radius:999px;border:1.5px solid #3D2722;background:#fff;font-size:12px}
 .about-quote{margin:14px 0;padding:10px 16px;border-left:4px solid #8E1825;font-style:italic;font-size:17px}
 @media (max-width:720px){.about-grid{grid-template-columns:1fr}}
+.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid section:first-child{grid-column:1/-1}
+@media (max-width:720px){.about-grid{grid-template-columns:1fr}}
