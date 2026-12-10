@@ -2,7 +2,7 @@ import * as T from './vendor/three.module.js';
 import {createPoodle3D} from './poodle3d.js?v=pastel-21';
 import {botanical,pillow,addRoomLife} from './room-life.js?v=pastel-23';
 import {coffeeBar,teachingCorner,musicCorner} from './salon-corners.js?v=pastel-21';
-import {studioRug,studioDesk,studioChair,studioWhiteboard,diplomaWall,corkboard,rollingCart,studyBed,studyCorner,titleTexture,sandraBack} from './studio-pieces.js?v=pastel-27';
+import {studioRug,studioDesk,studioChair,studioWhiteboard,diplomaWall,corkboard,rollingCart,studyBed,studyCorner,titleTexture,sandraBack} from './studio-pieces.js?v=pastel-28';
 import {mergeStatic,contactShadows,coffeeExtras,libraryCollectibles,gamerSetup,fluffySofa,fluffyChair,pumpkinPouf,puyolBed,fiddleLeaf,birdOfParadise,succulentBowl,libraryScallops,bubblePedestal,mushroomTable,wavyMirror} from './salon-extras.js?v=pastel-21';
 const materialCache=new Map();
 export function mat(color){if(!materialCache.has(color))materialCache.set(color,new T.MeshStandardMaterial({color,roughness:.78}));return materialCache.get(color)}

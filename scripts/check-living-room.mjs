@@ -179,3 +179,10 @@ assert(/Argentina/.test(M.DREAMS[1].city+M.DREAMS[1].country),'Coldplay in Argen
  const js=fs.readFileSync(new URL('../music-corner.js',import.meta.url),'utf8');assert(/class="mc-cover"/.test(js)&&/loading="lazy"/.test(js),'Covers are real <img> tags, loaded lazily');
  assert(/Apple Music/.test(js),'Cover credit shown');
  console.log('Music: real covers on sleeves and tickets');}
+{const fs=await import('node:fs');const u=fs.readFileSync(new URL('../universe.js',import.meta.url),'utf8');
+ const eo=u.slice(u.indexOf('function enterObject'),u.indexOf('function enterObject')+700);
+ assert(/key==='tech'\)return chooseRoom\('estudio'\)/.test(eo),'The tech setup takes you to the study');
+ assert(/key==='board'\)return aboutMe\(\)/.test(eo)&&/function aboutMe\(/.test(u),'The whiteboard opens "Sobre mí"');
+ const sp=fs.readFileSync(new URL('../studio-pieces.js',import.meta.url),'utf8');assert(/art\/sandra-foto\.webp/.test(sp),'Her photo is pinned on the whiteboard');
+ assert(fs.existsSync(new URL('../art/sandra-foto.webp',import.meta.url)),'Photo file exists');
+ console.log('Study: tech leads here, and the whiteboard is about me');}

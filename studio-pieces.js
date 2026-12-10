@@ -124,21 +124,29 @@ export function studioChair(g,x=-.3,z=-1.4,ry=0,low=false){
 }
 
 /* ----------------------------------------------------------- whiteboard */
-function boardTexture(){return canvas((c,w,h)=>{
+// The whiteboard is about Sandra: her photo taped on the left, her "datos → decisiones" sketch on the right.
+// To change the photo, replace art/sandra-foto.webp (portrait, about 4:5).
+function drawBoard(c,w,h,photo){
  c.fillStyle='#fdfcf8';c.fillRect(0,0,w,h);
- c.strokeStyle='#7a1f36';c.lineWidth=4;c.lineJoin='round';
- const node=(x,y,t)=>{c.strokeRect(x,y,120,52);c.fillStyle='#7a1f36';c.font='italic 22px Georgia';c.textAlign='center';c.fillText(t,x+60,y+34)};
- const arrow=(x1,y1,x2,y2)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-12*Math.cos(a-.4),y2-12*Math.sin(a-.4));c.moveTo(x2,y2);c.lineTo(x2-12*Math.cos(a+.4),y2-12*Math.sin(a+.4));c.stroke()};
- node(30,40,'datos');node(210,40,'preguntas');node(390,40,'decisiones');arrow(152,66,206,66);arrow(332,66,386,66);arrow(450,96,450,140);
- c.globalAlpha=.55;for(const [col,x] of [['#8fa4d6',110],['#efd88e',170],['#e8b9b5',140]]){c.fillStyle=col;c.beginPath();c.arc(x,x===140?250:215,62,0,7);c.fill()}c.globalAlpha=1;
- c.fillStyle='#3b2430';c.font='bold 20px Georgia';c.textAlign='center';c.fillText('BI',140,232);
- c.strokeStyle='#3b2430';c.lineWidth=3;c.beginPath();c.moveTo(300,330);c.lineTo(300,170);c.moveTo(300,330);c.lineTo(490,330);c.stroke();
- for(let k=0;k<5;k++){c.fillStyle=k%2?'#8fa4d6':'#7a1f36';const bh=40+k*24;c.fillRect(315+k*34,328-bh,22,bh)}
- c.strokeStyle='#d9a43d';c.lineWidth=4;c.beginPath();c.moveTo(320,250);c.quadraticCurveTo(400,170,480,160);c.stroke();
- c.fillStyle='#7a1f36';c.font='italic 30px Georgia';c.textAlign='left';c.fillText('datos → decisiones',40,410);
- c.fillStyle='#7a6670';c.font='italic 20px Georgia';c.fillText('¿y si preguntamos distinto?',40,450);
- for(const [x,y,col,r] of [[400,380,'#efd88e',-.08],[455,420,'#e8b9b5',.06],[405,445,'#c9d4f0',.1]]){c.save();c.translate(x,y);c.rotate(r);c.fillStyle=col;c.fillRect(-26,-24,52,48);c.restore()}
-},512,512)}
+ // Polaroid with her photo, slightly tilted, two strips of tape.
+ c.save();c.translate(200,250);c.rotate(-.05);
+ c.fillStyle='rgba(59,36,48,.18)';c.fillRect(-112,-148,232,306);
+ c.fillStyle='#fffdf7';c.fillRect(-118,-154,232,306);
+ if(photo){const pw=204,ph=232,r=Math.max(pw/photo.width,ph/photo.height),sw=pw/r,sh=ph/r;c.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,-104,-140,pw,ph)}
+ else{c.fillStyle='#e8b9b5';c.fillRect(-104,-140,204,232)}
+ c.fillStyle='#7a1f36';c.font='italic 26px Georgia';c.textAlign='center';c.fillText('¡hola! soy Sandra',-2,130);
+ c.globalAlpha=.75;c.fillStyle='#efd88e';c.save();c.translate(-80,-150);c.rotate(-.5);c.fillRect(-34,-11,68,22);c.restore();c.save();c.translate(80,-150);c.rotate(.45);c.fillRect(-34,-11,68,22);c.restore();c.globalAlpha=1;
+ c.restore();
+ // Her flow: datos → preguntas → decisiones, stacked on the right.
+ c.strokeStyle='#7a1f36';c.lineWidth=4;c.lineJoin='round';c.textAlign='center';
+ const node=(x,y,t)=>{c.strokeRect(x,y,170,50);c.fillStyle='#7a1f36';c.font='italic 24px Georgia';c.fillText(t,x+85,y+33)};
+ const arrow=(x,y1,y2)=>{c.beginPath();c.moveTo(x,y1);c.lineTo(x,y2);c.moveTo(x,y2);c.lineTo(x-9,y2-12);c.moveTo(x,y2);c.lineTo(x+9,y2-12);c.stroke()};
+ node(470,50,'datos');arrow(555,104,146);node(470,150,'preguntas');arrow(555,204,246);node(470,250,'decisiones');
+ c.fillStyle='#3b2430';c.font='bold 21px Georgia';c.textAlign='left';c.fillText('sobre mí →',460,360);
+ c.fillStyle='#7a6670';c.font='italic 20px Georgia';c.fillText('datos · docencia · café',460,392);
+ for(const [x,y,col,r] of [[690,440,'#efd88e',-.08],[748,462,'#e8b9b5',.06],[700,470,'#c9d4f0',.1]]){c.save();c.translate(x,y);c.rotate(r);c.fillStyle=col;c.fillRect(-26,-24,52,48);c.restore()}
+}
+function boardTexture(){const t=canvas((c,w,h)=>drawBoard(c,w,h,null),808,512);if(typeof Image==='undefined')return t;const img=new Image();img.onload=()=>{drawBoard(t.image.getContext('2d'),808,512,img);t.needsUpdate=true};img.src='art/sandra-foto.webp?v=1';return t}
 export function studioWhiteboard(g){
  const wb=grp(g,2.7,0,-4.0);wb.name='study-whiteboard';
  box(wb,3.0,1.95,.06,P.oak,0,2.55,0);picture(wb,2.86,1.81,boardTexture(),0,2.55,.04);

@@ -3,7 +3,7 @@ import * as T from './vendor/three.module.js';
 import {mountLogo,LOGO_MS} from './brand/logo-anim.js?v=3';
 import {startTour} from './tour.js?v=pastel-23';
 import {startMobile} from './mobile.js?v=4';
-import {makeSalon,makeStudio,applySalonArt} from './rooms.js?v=pastel-28';
+import {makeSalon,makeStudio,applySalonArt} from './rooms.js?v=pastel-29';
 import {animateRoom} from './room-life.js?v=pastel-23';
 import {openOS,isOSOpen} from './datrio-os.js?v=12';
 let stageVisible=true,lastShadow=0;
@@ -19,7 +19,7 @@ const data={
   titles:{name:'Mis títulos',title:'Mi camino de formación.',text:'Ingeniería Industrial y de Sistemas: la base desde la que sigo aprendiendo.'},
   dog:{name:'Puyol',title:'Mi compañero más pispireto.',text:'Puyol (2016 — 2025) fue mi cable a tierra durante nueve años. Su rincón sigue aquí: su camita, su platito de agua y todo lo que me enseñó a disfrutar, incluso en los días de trabajo.'},
   work:{name:'Datos & marketing',title:'De la información a una decisión.',text:'Trabajo con datos y marketing. Me interesa entender lo que pasa, formular preguntas y convertir el análisis en decisiones. Aquí iremos incorporando mis proyectos reales.'},
-  board:{name:'Docencia',title:'Aprender es conectar ideas.',text:'También soy profesora. Datrio será un lugar para compartir información sobre datos y mostrar proyectos de estudiantes con su autoría y autorización.'},
+  board:{name:'Sobre mí',title:'Aprender es conectar ideas.',text:'También soy profesora. Datrio será un lugar para compartir información sobre datos y mostrar proyectos de estudiantes con su autoría y autorización.'},
   degrees:{name:'Mi formación',title:'Ingeniería como punto de partida.',text:'Ingeniera industrial y de sistemas, MBA y tres diplomados en datos y analítica. Entra para ver mis títulos de cerca, mi ruta y mi experiencia.'}
 };
 data.computer={name:'Mi compu',title:'Mi escritorio, abierto.',text:'Tableros, proyectos, ideas de ML, fotos, cursos y mis libros favoritos.'};
@@ -44,6 +44,8 @@ const enterLibrary=()=>enterDestination(libraryPage,'Hay historias que empiezan 
 const enterFormation=()=>enterDestination(formationPage,'Todo camino empieza por aprender.','Mi formación');
 function enterObject(key){
  if(key==='computer')return openComputer();
+ if(key==='tech')return chooseRoom('estudio');
+ if(key==='board')return aboutMe();
  if(key==='books')return enterLibrary();
  if(key==='toolbox')return enterDestination(toolsPage,'Las mejores ideas se prueban en clase.','Abriendo la caja de herramientas');
  if(key==='titles'||key==='degrees')return enterFormation();
@@ -52,6 +54,14 @@ function enterObject(key){
  if(!item)return;
  enterDestination(`${cornerPage}?zona=${encodeURIComponent(key)}&desde=${active}`,'Un rincón, una historia.','Entrando a '+item.name);
 }
+// The study whiteboard: her photo and a few lines about her.
+function aboutMe(){open(title('SOBRE MÍ','Hola, soy Sandra.')+
+ '<div class="about-me"><img src="art/sandra-foto.webp?v=1" alt="Sandra Abasto" width="280" height="350"><div>'+
+ '<p>Trabajo con datos y marketing: tableros en Power BI, SQL y Python para pasar de los datos a las preguntas, y de las preguntas a las decisiones.</p>'+
+ '<p>También soy profesora: enseño en la UPB (pregrado y posgrado), en la Bolsa Boliviana de Valores y en Datrio Academy.</p>'+
+ '<p>Fuera de la pantalla: café de especialidad y matcha, rock argentino, ukelele y conciertos. Y Puyol, mi poodle (2016–2025), que sigue cuidando el salón.</p>'+
+ '<div class="about-actions"><a class="detail-action" href="'+cornerPage+'?zona=board&desde=estudio">Mi docencia ↗</a><a class="detail-action" href="mailto:sandra36235@gmail.com">Escríbeme ↗</a></div>'+
+ '</div></div>')}
 // Sandra's computer: the camera leans over her shoulder, then Datrio OS opens.
 export const COMPU_SHOT={angle:.12,elevation:.3,zoom:3.2,focus:[1.3,2.15,-.2]};
 function openComputer(){if(dialog.open||isOSOpen())return;if(active!=='estudio')chooseRoom('estudio');clearHover();setShot(COMPU_SHOT);
