@@ -97,6 +97,7 @@ console.log('All four interactive stations are reachable and restore their props
  for(const f of FOLDERS){assert(f.items.length>=2,f.name+' needs at least two items');
   for(const it of f.items){for(const h of [it.href,it.src].filter(Boolean)){if(/^(https?:|mailto:)/.test(h))continue;const file=h.split('#')[0];assert(fs.existsSync(new URL('../'+file,import.meta.url)),f.name+': missing '+file)}}}
  assert(BOOKS.length>=11,'At least 11 books');for(const b of BOOKS)for(const k of ['title','author','why','shelf'])assert(b[k],'Book field '+k+' missing in '+b.title);
+ {const ra=FOLDERS.find(f=>f.name==='Proyectos').items[0];assert.equal(ra.name,'Retail Andino','Retail Andino leads Proyectos');assert(ra.kind==='link'&&ra.ext&&/^https:\/\/app\.powerbi\.com\/view\?r=eyJrIjoiYmNlNGQ0NTUt/.test(ra.href),'Retail Andino opens the public Power BI report');assert.equal(ra.ico,'pbi','Retail Andino shows a PBI badge, not GIT');const css=fs.readFileSync('datrio-os.css','utf8'),js=fs.readFileSync('datrio-os.js','utf8');assert(/\.os-ico-pbi::after\{content:'PBI'\}/.test(css)&&js.includes('it.ico||'),'PBI badge styled and used');}
  console.log('Datrio OS:',FOLDERS.length,'folders,',BOOKS.length,'books');}
 
 // Datrio OS personality: meadow wallpaper, start menu with real links, notes and a cheeky trash bin.

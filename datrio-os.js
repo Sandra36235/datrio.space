@@ -1,6 +1,6 @@
 // Datrio OS: the desktop on Sandra's monitor, opened full screen in HTML.
 // Icons, notes and windows can be dragged; windows minimise to the taskbar.
-import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,WALLPAPER,START_MENU,NOTES,TRASH,NOW_PLAYING} from './datrio-os-data.js?v=5';
+import {FOLDERS,BOOKS,SHELVES,DESKTOP_EXTRAS,WALLPAPER,START_MENU,NOTES,TRASH,NOW_PLAYING} from './datrio-os-data.js?v=6';
 import {ICONS} from './datrio-os-icons.js?v=3';
 
 let quoteTimer=0,fromRect=null,closing=false,root=null,onCloseCb=null,lastFocus=null,clockTimer=0,toastTimer=0,prevOverflow='',z=10,cascade=0,mood=0;
@@ -140,7 +140,7 @@ function openFolder(i){
  const photos=f.items.filter(x=>x.kind==='photo');
  for(const it of f.items){
   let node;
-  if(it.kind==='link')node=el(`<a class="os-file" href="${it.href}" ${it.ext?'target="_blank" rel="noopener"':''}>${fileIcon(it.ext?'web':'page')}<span><b>${esc(it.name)}${it.ext?' ↗':''}</b><small>${esc(it.note||'')}</small></span></a>`);
+  if(it.kind==='link')node=el(`<a class="os-file" href="${it.href}" ${it.ext?'target="_blank" rel="noopener"':''}>${fileIcon(it.ico||(it.ext?'web':'page'))}<span><b>${esc(it.name)}${it.ext?' ↗':''}</b><small>${esc(it.note||'')}</small></span></a>`);
   else if(it.kind==='photo'){node=el(`<button type="button" class="os-thumb"><img src="${it.src}" alt="${esc(it.caption)}" loading="lazy"><span>${esc(it.name)}</span></button>`);node.onclick=()=>openViewer(photos,photos.indexOf(it))}
   else{node=el(`<button type="button" class="os-file">${fileIcon('note')}<span><b>${esc(it.name)}.txt</b><small>Una nota corta</small></span></button>`);node.onclick=()=>openStory(it)}
   grid.append(node)}

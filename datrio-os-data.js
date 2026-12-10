@@ -9,6 +9,7 @@ export const FOLDERS=[
   {name:'Tableros Sanat',kind:'story',title:'Sanat Pharma: *inteligencia comercial*',text:'Desde 2024 lidero BI en Sanat: tableros de ventas, rutas y scoring de clientes que el equipo comercial usa cada día. Ese trabajo acompañó un crecimiento de +17 %.'},
   {name:'Tableros Bata',kind:'story',title:'Bata: *precio y promociones*',text:'Entre 2021 y 2024 armé en Bata los tableros de pricing, promociones e inventario. Medir bien cada promoción ayudó a crecer +11 %.'}]},
  {name:'Proyectos',color:'#FFEDAD',hint:'Cosas que construí',items:[
+  {name:'Retail Andino',kind:'link',ico:'pbi',href:'https://app.powerbi.com/view?r=eyJrIjoiYmNlNGQ0NTUtNDQ3Ni00YmYzLWEwZjctYjIxMmJkNDk2ZjIxIiwidCI6IjAyNmIyMTM0LWFkYzQtNDdjYi1iMDJiLTUyYjJjZjcyMDlmNyIsImMiOjR9',ext:true,note:'Power BI: una cadena de supermercados en Bolivia, de las ventas al pronóstico'},
   {name:'TrackMiau',kind:'story',title:'TrackMiau: *importaciones en orden*',text:'Un sistema para seguir importaciones de punta a punta: pedidos, estados, fechas y costos en un solo lugar, sin hojas sueltas.'},
   {name:'EusebiOS',kind:'story',title:'EusebiOS: *tickets con SLA*',text:'Una mesa de ayuda propia: cada ticket con su responsable, su prioridad y su reloj de SLA, para que nada se quede olvidado.'},
   {name:'Kurtos',kind:'link',href:'https://github.com/Sandra36235/kurtosapp',ext:true,note:'Aplicación de ventas con un personalizador 3D paso a paso'},

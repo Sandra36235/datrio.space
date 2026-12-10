@@ -23,7 +23,7 @@
 .os-folder-ico b::after{content:'';position:absolute;left:10px;right:10px;top:9px;height:4px;border-radius:4px;background:rgba(61,39,34,.18)}
 .os-file-ico{flex:none;width:40px;height:50px;border:3px solid var(--choc);border-radius:4px 14px 4px 4px;background:var(--paper);position:relative;box-shadow:3px 3px 0 var(--choc)}
 .os-file-ico::after{position:absolute;inset:auto 0 6px;text-align:center;font:800 10px 'Segoe UI',Arial;color:var(--cherry)}
-.os-ico-pdf::after{content:'PDF'}.os-ico-page::after{content:'WEB'}.os-ico-web::after{content:'GIT'}.os-ico-note::after{content:'TXT'}.os-ico-x::after{content:'✕'}
+.os-ico-pdf::after{content:'PDF'}.os-ico-page::after{content:'WEB'}.os-ico-web::after{content:'GIT'}.os-ico-pbi::after{content:'PBI'}.os-ico-note::after{content:'TXT'}.os-ico-x::after{content:'✕'}
 .os-icon .os-file-ico{width:52px;height:62px;margin:0 13px}
 .os-trash-ico{position:relative;width:56px;height:62px;display:block}
 .os-trash-ico i{position:absolute;left:2px;right:2px;top:0;height:12px;border:3px solid var(--choc);border-radius:6px;background:var(--columbia)}
