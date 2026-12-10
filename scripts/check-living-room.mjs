@@ -198,3 +198,10 @@ assert(/Argentina/.test(M.DREAMS[1].city+M.DREAMS[1].country),'Coldplay in Argen
 {const fs=await import('node:fs');const u=fs.readFileSync(new URL('../universe.js',import.meta.url),'utf8');const a=u.slice(u.indexOf('function aboutMe'),u.indexOf('// Sandra\'s computer'));
  assert(a.includes('el estoicismo y el epicurismo')&&a.includes('solamente <em>estoiloca</em>')&&!a.includes('me sale más bien'),'Her philosophy sentence');
  console.log('Sobre mí: stoicism and epicureanism');}
+{const fs=await import('node:fs');const h=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');const u=fs.readFileSync(new URL('../universe.js',import.meta.url),'utf8');
+ assert(!h.includes('worldbar')&&!h.includes('CUENTA ALGO'),'The rincón cards are gone from the home page');
+ const c=h.indexOf('id="consultoria"');assert(c>0&&c<h.indexOf('object-shortcuts'),'Hablemos/consultoría sits right under the room');
+ assert((h.match(/class="pack"/g)||[]).length>=4,'At least four starter packages');
+ assert((h.match(/mailto:sandra36235@gmail\.com\?subject=Cotizaci/g)||[]).length>=5,'Every package and the main button ask for a quote');
+ assert(!/\$\('#gallery-card'\)\.onclick/.test(u),'No handler left for the removed card');
+ console.log('Home: consultoría packages replace the rincón cards');}
