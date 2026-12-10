@@ -25,7 +25,14 @@ export const CONCERTS=[
 ];
 export const DREAMS=[
  {artist:'Conociendo Rusia',album:"Cabildo y Juramento",cover:art('Music114/v4/07/d3/2e/07d32e55-1ce9-68ea-9357-653c1a742a13/194491369545.jpg'),city:'',country:'',note:'En mi lista, primero.'},
- {artist:'Coldplay',album:"Music Of The Spheres",cover:art('Music116/v4/fe/87/2c/fe872c2b-1c12-1c71-48f4-81bd5de6314d/190296384646.jpg'),city:'',country:'Argentina',note:'En Argentina, algún día.'}
+ {artist:'Coldplay',album:"Music Of The Spheres",cover:art('Music116/v4/fe/87/2c/fe872c2b-1c12-1c71-48f4-81bd5de6314d/190296384646.jpg'),city:'',country:'Argentina',note:'En Argentina, algún día.'},
+ {artist:"Los Cafres",album:"Suena la Alarma",cover:art('Music124/v4/1c/3c/cd/1c3ccd0b-7886-3dc0-6131-aecb78511fed/dj.frmdxbue.jpg'),city:'',country:'',note:''},
+ {artist:"Bruno Mars",album:"24K Magic",cover:art('Music125/v4/e3/47/a0/e347a0cc-87ce-5d05-d560-176c7d48f66e/075679904119.jpg'),city:'',country:'',note:''},
+ {artist:"Los Rumberos",album:"Piratas, Pero Románticos",cover:art('Music122/v4/d3/d9/3a/d3d93abf-1c0f-3c52-600c-801de59622c9/0.jpg'),city:'',country:'',note:''},
+ {artist:"Rawayana",album:"Trippy Caribbean",cover:art('Music124/v4/e3/48/bb/e348bb56-d21d-2dc0-f69b-e0a04560d624/645789123559.jpg'),city:'',country:'',note:''},
+ {artist:"CA7RIEL & Paco Amoroso",album:"No Me Sirve Más",cover:art('Music211/v4/19/f9/35/19f9352e-4d65-eb57-d7b5-18844d6f6e97/196873780382.jpg'),city:'',country:'',note:''},
+ {artist:"El Zar",album:"Rio Hotel",cover:art('Music221/v4/32/01/80/320180e5-b852-54b2-a2aa-67640694178d/5063161115599_cover.jpg'),city:'',country:'',note:''},
+ {artist:"Siddhartha",album:"Únicos",cover:art('Music114/v4/f8/86/17/f88617d5-d29c-b1c8-4447-baa6f7b32b40/886446006352.jpg'),city:'',country:'',note:''}
 ];
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

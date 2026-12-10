@@ -165,7 +165,7 @@ console.log('All four interactive stations are reachable and restore their props
  assert.equal(M.CONCERTS.length,10,'Ten concerts lived');
  const bb=M.CONCERTS.find(c=>c.artist==='Bad Bunny');assert(bb&&bb.city==='Lima'&&bb.country==='Perú','Bad Bunny in Lima');
  assert(M.CONCERTS.find(c=>/Grillo Villegas/.test(c.artist)).times,'Grillo Villegas: many times');
- assert.deepEqual(M.DREAMS.map(d=>d.artist),['Conociendo Rusia','Coldplay'],'Dream concerts');
+ assert.deepEqual(M.DREAMS.map(d=>d.artist),['Conociendo Rusia','Coldplay','Los Cafres','Bruno Mars','Los Rumberos','Rawayana','CA7RIEL & Paco Amoroso','El Zar','Siddhartha'],'Dream concerts');
 assert(/Argentina/.test(M.DREAMS[1].city+M.DREAMS[1].country),'Coldplay in Argentina');
  assert(M.RECORDS.length>=7&&M.RECORDS.every(r=>r.color&&r.name),'Every record has a label colour');
  const css=fs.readFileSync(new URL('../music-corner.css',import.meta.url),'utf8');assert(/@keyframes\s+cc-spin|@keyframes\s+mc-spin/.test(css)&&/prefers-reduced-motion/.test(css),'Vinyls spin, and stop for reduced motion');
