@@ -140,3 +140,6 @@ console.log('All four interactive stations are reachable and restore their props
  for(const s of START_MENU)assert(s.href||s.action,'Start item does something: '+s.name);
  {const css=fs.readFileSync(new URL('../datrio-os.css',import.meta.url),'utf8');assert(/\.os-desk\{[^}]*isolation:isolate/.test(css),'Windows live in their own layer so the start menu is never behind them');}
  console.log('Start menu: every button does something');}
+{const fs=await import('node:fs');const h=fs.readFileSync(new URL('../rincon.html',import.meta.url),'utf8');const chess=h.slice(h.indexOf("key==='chess'"),h.indexOf("key==='coffee'"));
+ assert(/Proyectos de <em>BI<\/em>[^\n]*app\.powerbi\.com\/view\?r=eyJrIjoiYmNlNGQ0NTUt/.test(chess),'Chess BI card opens the Retail Andino Power BI report');
+ console.log('Chess: the BI card opens Retail Andino');}
