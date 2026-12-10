@@ -157,3 +157,7 @@ console.log('All four interactive stations are reachable and restore their props
  const js=fs.readFileSync(new URL('../coffee-corner.js',import.meta.url),'utf8');assert(/vendor\/leaflet\/leaflet\.js/.test(js)&&/openstreetmap|carto/i.test(js),'Map uses the bundled Leaflet with OSM attribution');
  assert(fs.existsSync(new URL('../vendor/leaflet/LICENSE',import.meta.url)),'Leaflet licence shipped');
  console.log('Coffee corner: map, data, passport and brew bar');}
+{const {spawnSync}=await import('node:child_process');const r=spawnSync('python',['scripts/cafes-from-excel.py','--check'],{encoding:'utf8',env:{...process.env,PYTHONIOENCODING:'utf8'}});
+ assert.equal(r.status,0,'cafes-data.js matches datos/mis-cafes.xlsx: '+(r.stdout||'')+(r.stderr||''));
+ const {CAFES}=await import('../cafes-data.js?excel');assert(CAFES.every(c=>!('top' in c)||c.top===true),'top is only ever true');
+ console.log('Cafés: the site data comes from the Excel');}

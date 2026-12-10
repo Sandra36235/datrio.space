@@ -1,6 +1,6 @@
 // The coffee corner: Road Coffee map, coffee in data, passport and the brew bar.
-import {CAFES} from './cafes-data.js?v=1';
-import {coffeeStats,METHODS,recipe} from './coffee-stats.js?v=1';
+import {CAFES} from './cafes-data.js?v=2';
+import {coffeeStats,METHODS,recipe} from './coffee-stats.js?v=2';
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const head=(n,h)=>`<div class="section-head"><div><div class="eyebrow">${n}</div><h2>${h}</h2></div></div>`;
@@ -13,13 +13,13 @@ function loadLeaflet(){
 }
 
 export function mount(root){
- const s=coffeeStats(CAFES),tops=CAFES.filter(c=>c.top);
+ const s=coffeeStats(CAFES),tops=CAFES.filter(c=>c.top),cities=new Set(CAFES.map(c=>c.city||'Cochabamba')).size;
  const unique=[...new Map(CAFES.map(c=>[c.brand,c])).values()].sort((a,b)=>a.brand.localeCompare(b.brand));
  root.innerHTML=
   head('01 / Road Coffee','Mi mancha <em>cafetera</em>')+
-  `<p class="lead">Cada punto es un café donde me senté a pedir algo y a conversar. Donde la mancha se pone más guinda, más veces volví a esa zona. Por ahora es Cochabamba, pero la idea es que se extienda por Bolivia.</p>
+  `<p class="lead">Cada punto es un café donde me senté a pedir algo y a conversar. Donde la mancha se pone más guinda, más veces volví a esa zona. ${cities===1?'Por ahora es Cochabamba, pero la idea es que se extienda por Bolivia.':'Empezó en Cochabamba y ya se está extendiendo por Bolivia.'}</p>
   <div class="cc-map-wrap"><div id="cc-map" class="cc-map" role="region" aria-label="Mapa de los cafés que visité en Cochabamba"><p class="cc-map-fallback">Cargando el mapa…</p></div>
-   <div class="cc-map-badge"><b>${s.places}</b> cafés<br><b>${s.pins}</b> sucursales<br><b>1</b> ciudad <span>(por ahora)</span></div></div>`+
+   <div class="cc-map-badge"><b>${s.places}</b> cafés<br><b>${s.pins}</b> sucursales<br><b>${cities}</b> ${cities===1?'ciudad <span>(por ahora)</span>':'ciudades'}</div></div>`+
   head('02 / Mi café en datos','Un tablero <em>con aroma</em>')+
   `<div class="cc-kpis">
     <div class="cc-kpi"><span>Cafés distintos</span><b>${s.places}</b><small>${s.pins} sucursales en el mapa</small></div>
@@ -64,7 +64,7 @@ function drawMap(L,el){
  // The stain: wide, soft circles that pile up where there are more cafés.
  for(const c of CAFES)L.circle([c.lat,c.lon],{radius:420,stroke:false,fillColor:'#8E1825',fillOpacity:.09,interactive:false}).addTo(map);
  const pins=CAFES.map(c=>L.circleMarker([c.lat,c.lon],{radius:c.top?10:7,weight:2,color:'#FFF8EE',fillColor:c.top?'#E7B53C':'#8E1825',fillOpacity:1})
-  .bindPopup(`<b>${esc(c.n)}</b>${c.s?`<br>${esc(c.s)}`:''}${c.note?`<br><i>${esc(c.note)}</i>`:''}`).addTo(map));
+  .bindPopup(`<b>${esc(c.n)}</b>${c.top?' <span title="Favorito">★</span>':''}${c.s?`<br>${esc(c.s)}`:''}${c.drink?`<br>☕ ${esc(c.drink)}`:''}${c.note?`<br><i>${esc(c.note)}</i>`:''}`).addTo(map));
  const FIT={paddingTopLeft:[28,60],paddingBottomRight:[28,130]};map.fitBounds(L.featureGroup(pins).getBounds(),FIT);
  const zoomOut=L.control({position:'topright'});zoomOut.onAdd=()=>{const b=L.DomUtil.create('button','cc-bolivia');b.type='button';b.textContent='Ver Bolivia';
   let wide=false;b.onclick=e=>{L.DomEvent.stop(e);wide=!wide;wide?map.flyTo([-16.6,-64.7],5):map.flyToBounds(L.featureGroup(pins).getBounds(),FIT);b.textContent=wide?'Volver a Cocha':'Ver Bolivia'};return b};

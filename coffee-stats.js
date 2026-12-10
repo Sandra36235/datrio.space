@@ -7,8 +7,9 @@ const tally=list=>{const m=new Map();for(const k of list)if(k)m.set(k,(m.get(k)|
 export function coffeeStats(cafes){
  const brands=tally(cafes.map(c=>c.brand)),streets=tally(cafes.map(c=>c.s&&street(c.s)));
  const [cn,cc]=top(brands),[sn,sc]=top(streets);
- const far=cafes.map(c=>({n:c.n,km:km(PLAZA,c)})).sort((a,b)=>b.km-a.km)[0];
- const zones=tally(cafes.map(c=>km(PLAZA,c)<1.2?'Centro':c.lat>-17.385?'Norte':'Sur'));
+ const cocha=cafes.filter(c=>!c.city||c.city==='Cochabamba'); // distances and zones are measured from Cochabamba's plaza
+ const far=cocha.map(c=>({n:c.n,km:km(PLAZA,c)})).sort((a,b)=>b.km-a.km)[0];
+ const zones=tally(cocha.map(c=>km(PLAZA,c)<1.2?'Centro':c.lat>-17.385?'Norte':'Sur'));
  return {pins:cafes.length,places:brands.size,topChain:{name:cn,count:cc},topStreet:{name:sn,count:sc},
   farthest:{n:far.n,km:+far.km.toFixed(1)},streets:[...streets].sort((a,b)=>b[1]-a[1]).slice(0,5),zones:[...zones].sort((a,b)=>b[1]-a[1])};
 }
