@@ -141,7 +141,7 @@ console.log('All four interactive stations are reachable and restore their props
  {const css=fs.readFileSync(new URL('../datrio-os.css',import.meta.url),'utf8');assert(/\.os-desk\{[^}]*isolation:isolate/.test(css),'Windows live in their own layer so the start menu is never behind them');}
  console.log('Start menu: every button does something');}
 {const fs=await import('node:fs');const h=fs.readFileSync(new URL('../rincon.html',import.meta.url),'utf8');const chess=h.slice(h.indexOf("key==='chess'"),h.indexOf("key==='coffee'"));
- assert(/Proyectos de <em>BI<\/em>[^\n]*app\.powerbi\.com\/view\?r=eyJrIjoiYmNlNGQ0NTUt/.test(chess),'Chess BI card opens the Retail Andino Power BI report');
+ assert(/Proyectos de <em>BI<\/em>[^\n]*caso-retail-andino\.html/.test(chess),'Chess BI card opens the Retail Andino case');
  console.log('Chess: the BI card opens Retail Andino');}
 {const fs=await import('node:fs');const {CAFES}=await import('../cafes-data.js');const {coffeeStats,recipe}=await import('../coffee-stats.js');
  assert.equal(CAFES.length,42,'All 42 café pins she marked');
@@ -202,6 +202,20 @@ assert(/Argentina/.test(M.DREAMS[1].city+M.DREAMS[1].country),'Coldplay in Argen
  assert(!h.includes('worldbar')&&!h.includes('CUENTA ALGO'),'The rincón cards are gone from the home page');
  const c=h.indexOf('id="consultoria"');assert(c>0&&c<h.indexOf('object-shortcuts'),'Hablemos/consultoría sits right under the room');
  assert((h.match(/class="pack"/g)||[]).length>=4,'At least four starter packages');
- assert((h.match(/mailto:sandra36235@gmail\.com\?subject=Cotizaci/g)||[]).length>=5,'Every package and the main button ask for a quote');
  assert(!/\$\('#gallery-card'\)\.onclick/.test(u),'No handler left for the removed card');
  console.log('Home: consultoría packages replace the rincón cards');}
+{const fs=await import('node:fs');const h=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');const u=fs.readFileSync(new URL('../universe.js',import.meta.url),'utf8');
+ const c=h.slice(h.indexOf('id="consultoria"'),h.indexOf('object-shortcuts'));
+ assert((c.match(/https:\/\/wa\.me\/59162222423\?text=/g)||[]).length>=5,'The main button and every package open WhatsApp');
+ assert(/wa\.me\/59162222423\?text=[^"]*Caf%C3%A9%20de%20diagn%C3%B3stico/.test(c),'Each package says which one in the WhatsApp message');
+ assert(c.includes('mailto:sandra36235@gmail.com'),'Email stays as a second way');
+ assert(u.includes('wa.me/59162222423'),'Sobre mí also offers WhatsApp');
+ console.log('Consultoría: WhatsApp with a prefilled message per package');}
+{const fs=await import('node:fs');const p=new URL('../caso-retail-andino.html',import.meta.url);
+ assert(fs.existsSync(p),'The Retail Andino case page exists');const c=fs.readFileSync(p,'utf8');
+ for(const pg of ['Resumen','P&amp;L','Tendencias','Pronóstico','Tiendas','Categorías','Clientes','Inventario'])assert(c.includes(pg),'Case lists the report page '+pg);
+ assert(/<iframe[^>]+app\.powerbi\.com\/view\?r=eyJrIjoiYmNlNGQ0NTUt/.test(c),'Case embeds the live report');
+ assert(c.includes('wa.me/59162222423'),'Case ends with a WhatsApp call to action');
+ const h=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');assert(h.includes('href="caso-retail-andino.html"'),'Consultoría links to the case');
+ const r=fs.readFileSync(new URL('../rincon.html',import.meta.url),'utf8');assert(r.includes('caso-retail-andino.html'),'The chess BI card links to the case');
+ console.log('Caso Retail Andino: page, live report and links');}

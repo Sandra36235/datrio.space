@@ -67,7 +67,7 @@ function aboutMe(){open(title('SOBRE MÍ','Hola, soy Sandra.')+
  '<section><h3>La letra chica</h3><p>Perfeccionista y muy exigente: me gusta el trabajo de calidad, el de verdad. La paciencia la sigo entrenando, con resultados prometedores.</p></section>'+
  '</div>'+
  '<blockquote class="about-quote">Cultivo la autarquía para compartir con libertad y la ataraxia para acompañar con serenidad.</blockquote>'+
- '<div class="about-actions"><a class="detail-action" href="docs/CV-Sandra-Abasto.pdf" target="_blank" rel="noopener">Ver mi CV ↗</a><a class="detail-action" href="'+cornerPage+'?zona=board&desde=estudio">Mi docencia ↗</a><a class="detail-action" href="mailto:sandra36235@gmail.com">Escríbeme ↗</a></div>')}
+ '<div class="about-actions"><a class="detail-action" href="docs/CV-Sandra-Abasto.pdf" target="_blank" rel="noopener">Ver mi CV ↗</a><a class="detail-action" href="'+cornerPage+'?zona=board&desde=estudio">Mi docencia ↗</a><a class="detail-action" href="https://wa.me/59162222423?text=Hola%20Sandra%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20conversar." target="_blank" rel="noopener">WhatsApp ↗</a><a class="detail-action" href="mailto:sandra36235@gmail.com">Escríbeme ↗</a></div>')}
 // Sandra's computer: the camera leans over her shoulder, then Datrio OS opens.
 export const COMPU_SHOT={angle:.12,elevation:.3,zoom:3.2,focus:[1.3,2.15,-.2]};
 function openComputer(){if(dialog.open||isOSOpen())return;if(active!=='estudio')chooseRoom('estudio');clearHover();setShot(COMPU_SHOT);
